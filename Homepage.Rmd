@@ -1,0 +1,10 @@
+---
+title: "Homepage Template"
+output: 
+  html_document:
+    toc: true
+    toc_float: true
+    theme: cerulean
+---
+
+RMD file for Website Homepage 
