@@ -1,0 +1,50 @@
+---
+title: "data_clean"
+author: "Kate Dunn"
+date: "2026-12-02"
+output: html_document
+---
+
+
+### Data Import from NHANES - Data Sets and variables to pull
+NHANES 2017-2018
+
+Demographics:
+DEMO_J - variables
+ RIAGENDR - Gender, RIDAGEYR - Age in years at screening,
+ RIDRETH1 - Race/Hispanic origin, RIDRETH3 - Race/Hispanic origin w/ NH Asian,
+ DMDEDUC2 - Education level - Adults 20+, DMDMARTL - Marital status,
+ INDHHIN2 - Annual household income,
+ DMDHHSIZ - Total number of people in the Household,
+ DMDCITZN - Citizenship status,
+ DMDHHSZA - # of children 5 years or younger in HH,
+ DMDHHSZB - # of children 6-17 years old in HH,
+ DMDYRSUS - Length of time in US.
+ INDFMPIR - Ratio of family income to poverty
+ 
+Home Characteristics:
+HOQ_J - variables
+  HOD050 - Number of rooms in home
+  HOQ065 - Home owned, bought, rented, other
+
+Income Char:
+INQ_J - variables 
+  IND235 - Monthly family income
+
+Occupation:
+OCQ_J - variables:
+  OCD150 - Type of work done last week
+  OCQ180 - Hours worked last week at all jobs
+  OCQ210 - Usually work 35 or more hours per week
+  OCQ260 - Description of job/work situation
+  OCD270 - Number of months working in the main job
+  OCQ670 - Overall work schedule past 3 months
+  OCQ380 - Main reason did not work last week
+  OCD390G - Kind of work you have done the longest
+  OCD395 - Duration of longest job (months)
+
+```{r}
+
+
+```
+
