@@ -8,3 +8,13 @@ output:
 ---
 
 RMD file for Website Homepage 
+
+Data sets / variables of interest 
+
+outcome of interest: renting, owning 
+
+potential variables: 
+
+S1101 - households and families 
+
+DP04 - 
