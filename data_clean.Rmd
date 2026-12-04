@@ -188,5 +188,16 @@ nhanes_df_phq9= nhanes_df_cleaned %>%
 table(nhanes_df_phq9$depression_score)
 table(nhanes_df_phq9$depression_cat)
 
+#Doing exploratory analysis of housing variables and depression
+
+#Depression score plot = seriously right skewed consider transformation
+nhanes_df_phq9 %>%
+  ggplot(aes(x = depression_score))+
+  geom_histogram()
+
+nhanes_df_phq9 %>%
+  ggplot(aes(x = home_ownership, y = depression_score))+
+  geom_boxplot()
+
 ```
 
