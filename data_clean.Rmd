@@ -152,17 +152,41 @@ nhanes_df_cleaned =
 
 view(nhanes_df_cleaned)
 
-nhanes_df_factors = nhanes_df_cleaned %>%
+#Creating composite PH9 depression scoring
+
+#Object list of variables in phq survey
+phq_vars <- c("little_interest", "feeling_depressed", 
+              "sleep_trouble", "fatigue",
+              "appetite_problems", "feeling_bad_self",
+              "trouble_concentrating","psychomotor_change",
+              "death_thoughts")
+
+#Scoring key for maping
+scoring <- c("Not at all" = 0,
+             "Several days" = 1,
+             "More than half the days" = 2,
+             "Nearly every day" = 3)
+
+#Creating new df with phq variables scores as temp numerics to compute a composite sum 
+nhanes_df_phq9= nhanes_df_cleaned %>%
   mutate(
-    gender = factor(gender, levels = c("male", "female"), labels = c("Male", "Female")),
-    education = factor(education,
-                       levels = 1:5,
-                       labels = c("Less than 9th grade",
-                                  "9-11th grade",
-                                  "High school grad/GED",
-                                  "Some college/AA",
-                                  "College grad or above"))
-  )
+         .points = across(all_of(phq_vars), ~unname(scoring[as.character(.x)])),
+         depression_score = if_else(complete.cases(.points), rowSums(.points), NA_real_),
+         depression_cat = case_when(
+           depression_score <= 4 ~"None/minimal",
+           depression_score <= 9 ~ "Mild",
+           depression_score <= 14 ~ "Moderate",
+           depression_score <= 19 ~ "Moderatley severe",
+           depression_score <= 27 ~ "Severe"
+         ),
+         depression_cat = factor(depression_cat,
+                                 levels = c("None/minimal","Mild","Moderate", 
+                                            "Moderatley severe","Severe"))
+         )%>%
+  select(-.points)
+
+table(nhanes_df_phq9$depression_score)
+table(nhanes_df_phq9$depression_cat)
 
 ```
 
