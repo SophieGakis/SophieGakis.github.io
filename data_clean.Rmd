@@ -152,5 +152,17 @@ nhanes_df_cleaned =
 
 view(nhanes_df_cleaned)
 
+nhanes_df_factors = nhanes_df_cleaned %>%
+  mutate(
+    gender = factor(gender, levels = c("male", "female"), labels = c("Male", "Female")),
+    education = factor(education,
+                       levels = 1:5,
+                       labels = c("Less than 9th grade",
+                                  "9-11th grade",
+                                  "High school grad/GED",
+                                  "Some college/AA",
+                                  "College grad or above"))
+  )
+
 ```
 
