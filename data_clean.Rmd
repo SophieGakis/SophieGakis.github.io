@@ -5,7 +5,6 @@ date: "2026-12-02"
 output: github_document
 ---
 
-
 ### Data Import from NHANES - Data Sets and variables to pull
 NHANES 2017-2018
 
@@ -108,7 +107,10 @@ nhanes_df =
            DPQ070, 
            DPQ080, 
            DPQ090, 
-           DPQ100)
+           DPQ100, 
+           SDMVPSU, 
+           SDMVSTRA, 
+           WTMEC2YR)
 
 nhanes_df_cleaned = 
   nhanes_df |>
@@ -148,7 +150,22 @@ nhanes_df_cleaned =
       trouble_concentrating = DPQ070,
       psychomotor_change = DPQ080,
       death_thoughts = DPQ090,
-      depression_difficulty = DPQ100)
+      depression_difficulty = DPQ100, 
+      psu = SDMVPSU, 
+      strata = SDMVSTRA, 
+      mec_weight = WTMEC2YR) |> #I DO NOT KNOW IF THE MUTATE IS RIGHT, ALSO WE NEED TO DO FACTORS AND THINGS LIKE THAT
+    mutate(
+    across(where(is.numeric) & !c(mec_weight, poverty_ratio), round),
+    across(c(education, citizenship, home_ownership, work_last_week,
+             usually_full_time, little_interest:depression_difficulty),
+           \(x) na_codes(x, c(7, 9))),
+    across(c(marital_status, household_income, monthly_family_income,
+             years_in_us, job_type, work_schedule, reason_not_working),
+           \(x) na_codes(x, c(77, 99))),
+    num_rooms = na_codes(num_rooms, c(777, 999)),
+    across(c(hours_worked, months_main_job, longest_job_months),
+           \(x) na_codes(x, c(77777, 99999)))
+    )
 
 view(nhanes_df_cleaned)
 

@@ -1,6 +1,47 @@
 ---
-title: "Page 2 - income/job/education and housing page (Sophie)"
-output: html_document
+title: "Education, Occupation, Income, and Housing"
+output: 
+  flexdashboard::flex_dashboard:
+    orientation: columns
+    vertical_layout: fill
 ---
-
 RMD file for Website Sub page 2 - income/job/education and housing page
+
+```{r setup, include=FALSE}
+library(flexdashboard)
+```
+
+```{r}
+library(tidyverse)
+library(janitor)
+library(stringr)
+library(forcats)
+library(viridis)
+library(plotly)
+```
+
+```{r}
+data(FILL IN)
+```
+
+Column {data-width=650}
+-----------------------------------------------------------------------
+### Scatterplot 
+```{r}
+
+```
+
+Column {data-width=650}
+-----------------------------------------------------------------------
+### Boxplot 
+```{r}
+
+```
+
+Column {data-width=650}
+-----------------------------------------------------------------------
+### Bar chart 
+```{r}
+
+```
+
