@@ -17,4 +17,4 @@ navbar:
       href: http://github.com/SophieGakis/
 output:
   html_document:
-    theme: Journal
+    theme: journal
