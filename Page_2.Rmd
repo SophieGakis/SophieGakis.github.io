@@ -21,6 +21,35 @@ library(plotly)
 ```
 
 ```{r}
+page_2_df = 
+  nhanes_df_cleaned |>
+    select(id,
+           gender, 
+           age, 
+           race_eth_asian, 
+           education, 
+           household_income, 
+           household_size, 
+           poverty_ratio, 
+           num_rooms, 
+           home_ownership, 
+           monthly_family_income, 
+           work_last_week,
+           hours_worked,
+           usually_full_time,
+           job_type,
+           months_main_job,
+           work_schedule,
+           reason_not_working,
+           longest_job_type, 
+           longest_job_months, 
+    )
+
+view (page_2_df)
+```
+
+
+```{r}
 data(FILL IN)
 ```
 
