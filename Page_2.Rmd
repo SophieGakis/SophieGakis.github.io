@@ -1,6 +1,6 @@
 ---
 title: "Education, Occupation, Income, and Housing"
-output: 
+output: html_document
   flexdashboard::flex_dashboard:
     orientation: columns
     vertical_layout: fill
