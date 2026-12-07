@@ -3,12 +3,18 @@ output_dir: "."
 navbar:
   title: "Home"
   right:
-    - text: "About"
-      href: about.html
+    - text: "Report"
+      href: report.html
+    - text: "Demographics"
+      href: Page_1.html
+    - text: "Education, Occupation, and Income"
+      href: Page_2.html
+    - text: "Mental Health"
+      href: Page_3.html
     - icon: fa-envelope fa-lg
       href: mailto:<kad2243@columbia.edy>
     - icon: fa-github fa-lg
-      href: http://github.com/<YOUR_GH_NAME>/
+      href: http://github.com/SophieGakis/
 output:
   html_document:
-    theme: cerulean
+    theme: Journal
