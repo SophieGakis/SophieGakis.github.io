@@ -1,10 +1,11 @@
 ---
 title: "Education, Occupation, Income, and Housing (Sophie)"
-output: html_document
+output:
   flexdashboard::flex_dashboard:
     orientation: columns
     vertical_layout: fill
 ---
+
 RMD file for Website Sub page 2 - income/job/education and housing page
 
 ```{r setup, include=FALSE}
@@ -18,6 +19,7 @@ library(stringr)
 library(forcats)
 library(viridis)
 library(plotly)
+nhanes_df_cleaned = readRDS("nhanes_df_cleaned.rds")
 ```
 
 ```{r}

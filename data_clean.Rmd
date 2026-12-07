@@ -253,6 +253,8 @@ nhanes_df_cleaned =
 
 view(nhanes_df_cleaned)
 
+saveRDS(nhanes_df_cleaned, "nhanes_df_cleaned.rds")
+
 #Creating composite PH9 depression scoring
 
 #Object list of variables in phq survey
