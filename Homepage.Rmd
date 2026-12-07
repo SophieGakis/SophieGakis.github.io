@@ -1,5 +1,5 @@
 ---
-title: "Wesbite Homepage Template"
+title: "Page 0 - homepage (Cristin)"
 output: 
   html_document:
     toc: true

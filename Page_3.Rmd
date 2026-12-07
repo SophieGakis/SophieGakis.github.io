@@ -1,5 +1,5 @@
 ---
-title: "Page 3 - depression and housing page"
+title: "Page 3 - depression and housing page (Kate)"
 output: html_document
 ---
 
