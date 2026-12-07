@@ -1,5 +1,5 @@
 ---
-title: "Homepage Template"
+title: "Wesbite Homepage Template"
 output: 
   html_document:
     toc: true
@@ -9,12 +9,9 @@ output:
 
 RMD file for Website Homepage 
 
-Data sets / variables of interest 
 
-outcome of interest: renting, owning 
+# Linking each sub page 
 
-potential variables: 
-
-S1101 - households and families 
-
-DP04 - 
+[Page 1 - demographics and housing](Page_1.html) 
+[Page 2 - income/job/education and housing](Page_2.html) 
+[Page 3 - depression and housing](Page_3.html) 
