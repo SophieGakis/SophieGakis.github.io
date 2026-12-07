@@ -4,3 +4,5 @@ output: html_document
 ---
 
 RMD file for Website Sub page 3 - depression and housing page 
+
+use this to pull the clean data set to work from: nhanes_df_cleaned = readRDS("nhanes_df_cleaned.rds")
