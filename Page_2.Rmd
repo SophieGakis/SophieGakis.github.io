@@ -1,5 +1,5 @@
 ---
-title: "Education, Occupation, Income, and Housing"
+title: "Education, Occupation, Income, and Housing (Sophie)"
 output: html_document
   flexdashboard::flex_dashboard:
     orientation: columns

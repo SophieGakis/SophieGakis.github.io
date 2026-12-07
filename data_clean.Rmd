@@ -60,11 +60,12 @@ DPQ_J - variables:
 library(nhanesA)
 library(tidyverse)
 
-demographics = nhanes("DEMO_J")  
-house_char = nhanes("HOQ_J")   
-income_char = nhanes("INQ_J")    
-occupation = nhanes("OCQ_J")
+demographics = nhanes("DEMO_J", translated = FALSE)  
+house_char = nhanes("HOQ_J", translated = FALSE)   
+income_char = nhanes("INQ_J", translated = FALSE)    
+occupation = nhanes("OCQ_J", translated = FALSE)
 depression = nhanes("DPQ_J")
+na_codes = function(x, codes) replace(x, x %in% codes, NA)
 
 nhanes_df =
   demographics |>
@@ -153,7 +154,7 @@ nhanes_df_cleaned =
       depression_difficulty = DPQ100, 
       psu = SDMVPSU, 
       strata = SDMVSTRA, 
-      mec_weight = WTMEC2YR) |> #I DO NOT KNOW IF THE MUTATE IS RIGHT, ALSO WE NEED TO DO FACTORS AND THINGS LIKE THAT
+      mec_weight = WTMEC2YR) |> 
     mutate(
     across(where(is.numeric) & !c(mec_weight, poverty_ratio), round),
     across(c(education, citizenship, home_ownership, work_last_week,
@@ -165,7 +166,90 @@ nhanes_df_cleaned =
     num_rooms = na_codes(num_rooms, c(777, 999)),
     across(c(hours_worked, months_main_job, longest_job_months),
            \(x) na_codes(x, c(77777, 99999)))
-    )
+    ) |>
+  mutate(
+    across(c(age, household_size, children_0_5, children_6_17, poverty_ratio,
+             num_rooms, hours_worked, months_main_job, longest_job_months),
+           as.numeric),
+    gender = factor(
+      gender, 
+      levels = 1:2, 
+      labels = c("Male", "Female")),
+    race_eth = factor(
+      race_eth, 
+      levels = 1:5,
+      labels = c("Mexican American", "Other Hispanic", "NH White",
+                 "NH Black", "Other/Multiracial")),
+    race_eth_asian = factor(
+      race_eth_asian, 
+      levels = c(1:4, 6, 7),
+      labels = c("Mexican American", "Other Hispanic", "NH White",
+                 "NH Black", "NH Asian", "Other/Multiracial")),
+    education = factor(
+      education, 
+      levels = 1:5,
+      labels = c("<9th grade", "9-11th grade", "HS/GED",
+                 "Some college/AA", "College grad+")),
+    marital_status = factor(
+      marital_status, 
+      levels = 1:6,
+      labels = c("Married", "Widowed", "Divorced", "Separated",
+                 "Never married", "Living with partner")),
+    household_income = factor(
+      household_income,
+      levels = c(1:10, 14, 15, 13, 12),
+      labels = c("0-4,999", "5,000-9,999", "10,000-14,999", "15,000-19,999",
+                 "20,000-24,999", "25,000-34,999", "35,000-44,999",
+                 "45,000-54,999", "55,000-64,999", "65,000-74,999",
+                 "75,000-99,999", "100,000+", "Under 20,000", "20,000+")),
+    citizenship = factor(
+      citizenship, 
+      levels = 1:2,
+      labels = c("Citizen", "Not a citizen")),
+    years_in_us = factor(
+      years_in_us, 
+      levels = 1:9,
+      labels = c("<1", "1-<5", "5-<10", "10-<15", "15-<20",
+                 "20-<30", "30-<40", "40-<50", "50+"),
+      ordered = TRUE),
+    home_ownership = factor(
+      home_ownership, 
+      levels = 1:3,
+      labels = c("Owned/being bought", "Rented", "Other")),
+    monthly_family_income = factor(
+      monthly_family_income, 
+      levels = 1:12,
+      ordered = TRUE),
+    work_last_week = factor
+    (work_last_week, 
+      levels = 1:4,
+      labels = c("Working", "Has job, not at work",
+                 "Looking for work", "Not working")),
+    usually_full_time = factor(
+      usually_full_time, 
+      levels = 1:2,
+      labels = c("Yes", "No")),
+    job_type = factor(
+      job_type, 
+      levels = 1:6,
+      labels = c("Private", "Federal gov", "State gov", "Local gov",
+                 "Self-employed", "Unpaid family work")),
+    work_schedule = factor(
+      work_schedule, 
+      levels = c(1, 2, 3, 5),
+      labels = c("Daytime 9-5", "Evenings/nights",
+                 "Early mornings", "Variable")),
+    reason_not_working = factor(
+      reason_not_working, 
+      levels = 1:7,
+      labels = c("House/family care", "School", "Retired", "Health reasons",
+                 "Layoff", "Disabled", "Other")),
+    longest_job_type = factor(
+      longest_job_type, 
+      levels = 1:4,
+      labels = c("Other occupation", "Same as current",
+                 "Armed forces", "Never worked"))
+  )
 
 view(nhanes_df_cleaned)
 
