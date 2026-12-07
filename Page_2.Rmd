@@ -1,5 +1,5 @@
 ---
-title: "Page_2"
+title: "Page 2 - income/job/education and housing page"
 output: html_document
 ---
 

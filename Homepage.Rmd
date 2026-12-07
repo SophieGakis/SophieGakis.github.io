@@ -13,5 +13,7 @@ RMD file for Website Homepage
 # Linking each sub page 
 
 [Page 1 - demographics and housing](Page_1.html) 
+
 [Page 2 - income/job/education and housing](Page_2.html) 
+
 [Page 3 - depression and housing](Page_3.html) 
