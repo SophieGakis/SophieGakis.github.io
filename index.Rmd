@@ -9,3 +9,5 @@ output:
 RMD file for Website Homepage 
 
 This is our site to describe data 
+
+Why are we doing this, articles, talk abt nhanes 
