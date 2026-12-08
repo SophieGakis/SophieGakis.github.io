@@ -1,13 +1,31 @@
 ---
-title: "Page 0 - homepage (Cristin)"
+title: "Exploring Housing Ownership Status Across Sociodemographics and Depression Symptomology"
 output: 
   html_document:
     toc: true
     toc_float: true
 ---
 
-RMD file for Website Homepage 
 
-This is our site to describe data 
 
-Why are we doing this, articles, talk abt nhanes data set
+# Project Overview
+
+Housing is a social determinant of physical and mental health. Homeowners frequently report better mental health compared to renters, but housing is often used a covariate in analyses rather than an exposure of interest. However, housing ownership is not distrubted evenly across sociodemographic groups, with ownership often higher in older, White, and female sociodemographic groups. 
+
+This project provides an exploratory analyses of home ownership or renting status across demographic information, including age, race, education, income, household size, and job information. It also examines depression symptoms across housing ownership or renting status and...
+
+# Data Source
+<img src="images/NHANES-Trademark.png" style="width:75%">
+
+This project uses data from the National Health and Nutrition Examination Survey (NHANES). NHANES is a national survey that assesses the health and nutrition of adults and children in the United States. 
+
+Data was drawn from the NHANES 2017-2018 survey. 
+
+# The Team 
+
+* Stephanie Chuquipul Calderon (sgc2153) 
+* Katering Dunn (kad2243)
+* Sophie Gakis (sig2127)
+* Cristin Holland (cmh2275)
+
+
