@@ -70,6 +70,8 @@ view(edu_df)
 
 # Section 1: Education and Housing
 
+## A quick summary table before diving in 
+
 ```{r, echo = FALSE}
 edu_df |>
   group_by(education) |>
@@ -82,6 +84,8 @@ edu_df |>
   knitr::kable(digits = 1, caption = "Housing characteristics by education level",
     col.names = c("Education", "N", "% Own", "Median rooms", "% Crowded"))
 ```
+
+## Bar chart to examine housing status by education 
 
 ```{r,echo = FALSE}
 edu_df |>
@@ -104,6 +108,8 @@ edu_df |>
   )
 ```
 
+## That same bar chart now stratified by age group 
+
 ```{r, echo = FALSE}
 age_plot =
   edu_df |>
@@ -118,6 +124,7 @@ ggplotly(age_plot) |>
          title = list(x = 0.5, xanchor = "center"))
 ```
 
+## Looking at crowding at home by education level 
 
 ```{r, echo = FALSE}
 edu_df |>
@@ -136,8 +143,95 @@ edu_df |>
 
 # Section 2: Occupation and Housing
 
+## Looking at housing status by employment   
 
+```{r, echo = FALSE}
+empl_plot =
+  eda_df |>
+  drop_na(work_last_week, home_ownership) |>
+  ggplot(aes(y = work_last_week, fill = home_ownership)) +
+  geom_bar(position = "fill") +
+  labs(title = "Housing status by employment",
+       x = "Proportion", y = NULL, fill = "Housing status")
 
+ggplotly(empl_plot) |>
+  layout(font = list(family = '"News Cycle", "Arial Narrow", sans-serif'),
+         title = list(x = 0.5, xanchor = "center"))
+```
 
+## Looking at hours worked by housing status  
+
+```{r, echo = FALSE}
+hours_plot =
+  eda_df |>
+  mutate(hours_worked = readr::parse_number(as.character(hours_worked))) |>
+  filter(hours_worked < 200) |>   # removes refused/don't know codes
+  drop_na(home_ownership) |>
+  ggplot(aes(x = home_ownership, y = hours_worked)) +
+  geom_boxplot() +
+  labs(title = "Hours worked by housing status",
+       x = NULL, y = "Hours worked last week")
+
+ggplotly(hours_plot) |>
+  layout(font = list(family = '"News Cycle", "Arial Narrow", sans-serif'),
+         title = list(x = 0.5, xanchor = "center"))
+```
 
 # Section 3: Income and Housing
+
+```{r, echo = FALSE}
+income_df =
+  eda_df |>
+  drop_na(poverty_ratio, home_ownership) |>
+  mutate(income_group = cut(poverty_ratio, c(0, 1, 2, 4, 5), include.lowest = TRUE,
+                            labels = c("0-1", ">1-2", ">2-4", ">4-5")))
+```
+
+## Income by housing status 
+
+```{r, echo = FALSE}
+income_plot =
+  income_df |>
+  ggplot(aes(x = home_ownership, y = poverty_ratio)) +
+  geom_boxplot() +
+  labs(title = "Income by housing status",
+       x = NULL, y = "Income-to-poverty ratio")
+
+ggplotly(income_plot) |>
+  layout(font = list(family = '"News Cycle", "Arial Narrow", sans-serif'),
+         title = list(x = 0.5, xanchor = "center"))
+```
+
+## Housing status by income group 
+
+```{r, echo = FALSE}
+incomegr_plot =
+  income_df |>
+  ggplot(aes(x = income_group, fill = home_ownership)) +
+  geom_bar(position = "fill") +
+  labs(title = "Housing status by income",
+       x = "Income-to-poverty ratio", y = "Proportion", fill = "Housing status")
+
+ggplotly(incomegr_plot) |>
+  layout(font = list(family = '"News Cycle", "Arial Narrow", sans-serif'),
+         title = list(x = 0.5, xanchor = "center"))
+```
+
+## Number of rooms by income group 
+
+```{r, echo = FALSE}
+rooms_plot =
+  income_df |>
+  drop_na(num_rooms) |>
+  ggplot(aes(x = income_group, y = num_rooms)) +
+  geom_boxplot() +
+  labs(title = "Home size by income",
+       x = "Income-to-poverty ratio", y = "Number of rooms")
+
+ggplotly(rooms_plot) |>
+  layout(font = list(family = '"News Cycle", "Arial Narrow", sans-serif'),
+         title = list(x = 0.5, xanchor = "center"))
+```
+
+
+
