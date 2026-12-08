@@ -81,6 +81,8 @@ The investigations shown below focus on home ownership status, number of rooms i
 
 # Part 1: Education and Housing
 
+The first relationship to explore is that between education level and housing status. This section begins with a brief overall summary statistics table, and then moves into exploring housing status and crowding in relation to education level. 
+
 ## Summary Table  
 
 ```{r, echo = FALSE}
@@ -154,6 +156,8 @@ edu_df |>
 
 # Part 2: Occupation and Housing
 
+The next relationship to explore is that between occupation and housing status. This section begins with a brief overall summary statistics table as well, and then moves into exploring housing status in relation to employment status and hours worked. 
+
 ## Summary Table
 
 ```{r, echo = FALSE}
@@ -205,6 +209,8 @@ ggplotly(hours_plot) |>
 ```
 
 # Part 3: Income and Housing
+
+The final relationship to explore is that between income and housing status. This section also begins with a brief overall summary statistics table, and then moves into exploring housing status and home size in relation to income group. 
 
 ```{r, echo = FALSE}
 income_df =
