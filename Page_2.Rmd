@@ -1,6 +1,13 @@
 ---
 title: "Education, Occupation, Income, and Housing (Sophie)"
-output: html_document
+output:
+  html_document:
+    theme: journal
+    toc: true
+    toc_float:
+      collapsed: true
+      smooth_scroll: true
+    toc_depth: 2
 ---
 
 ```{r setup, include=FALSE}
@@ -68,9 +75,9 @@ edu_df =
 view(edu_df)
 ```
 
-# Section 1: Education and Housing
+# Part 1: Education and Housing
 
-## A quick summary table before diving in 
+## Summary Table  
 
 ```{r, echo = FALSE}
 edu_df |>
@@ -85,7 +92,7 @@ edu_df |>
     col.names = c("Education", "N", "% Own", "Median rooms", "% Crowded"))
 ```
 
-## Bar chart to examine housing status by education 
+## Housing Status by Education 
 
 ```{r,echo = FALSE}
 edu_df |>
@@ -108,7 +115,7 @@ edu_df |>
   )
 ```
 
-## That same bar chart now stratified by age group 
+## Housing Status by Education by Age Group 
 
 ```{r, echo = FALSE}
 age_plot =
@@ -124,7 +131,7 @@ ggplotly(age_plot) |>
          title = list(x = 0.5, xanchor = "center"))
 ```
 
-## Looking at crowding at home by education level 
+## Crowding by Education  
 
 ```{r, echo = FALSE}
 edu_df |>
@@ -141,9 +148,9 @@ edu_df |>
   )
 ```
 
-# Section 2: Occupation and Housing
+# Part 2: Occupation and Housing
 
-## A quick summary table before diving in
+## Summary Table
 
 ```{r, echo = FALSE}
 eda_df |>
@@ -159,7 +166,7 @@ eda_df |>
     col.names = c("Employment status", "N", "% Own", "Median rooms", "% Crowded"))
 ```
 
-## Looking at housing status by employment   
+## Housing Status by Employment   
 
 ```{r, echo = FALSE}
 empl_plot =
@@ -175,7 +182,7 @@ ggplotly(empl_plot) |>
          title = list(x = 0.5, xanchor = "center"))
 ```
 
-## Looking at hours worked by housing status  
+## Hours Worked by Housing Status  
 
 ```{r, echo = FALSE}
 hours_plot =
@@ -193,7 +200,7 @@ ggplotly(hours_plot) |>
          title = list(x = 0.5, xanchor = "center"))
 ```
 
-# Section 3: Income and Housing
+# Part 3: Income and Housing
 
 ```{r, echo = FALSE}
 income_df =
@@ -203,7 +210,7 @@ income_df =
                             labels = c("0-1", ">1-2", ">2-4", ">4-5")))
 ```
 
-## A quick summary table before diving in
+## Summary Table
 
 ```{r, echo = FALSE}
 income_df |>
@@ -219,7 +226,7 @@ income_df |>
     col.names = c("Income-to-poverty ratio", "N", "% Own", "Median rooms", "% Crowded"))
 ```
 
-## Income by housing status 
+## Income by Housing Status 
 
 ```{r, echo = FALSE}
 income_plot =
@@ -234,7 +241,7 @@ ggplotly(income_plot) |>
          title = list(x = 0.5, xanchor = "center"))
 ```
 
-## Housing status by income group 
+## Housing Status by Income Group 
 
 ```{r, echo = FALSE}
 incomegr_plot =
@@ -249,7 +256,7 @@ ggplotly(incomegr_plot) |>
          title = list(x = 0.5, xanchor = "center"))
 ```
 
-## Number of rooms by income group 
+## Home Size by Income Group 
 
 ```{r, echo = FALSE}
 rooms_plot =
