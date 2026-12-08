@@ -1,18 +1,9 @@
 ---
 title: "Education, Occupation, Income, and Housing (Sophie)"
-output:
-  flexdashboard::flex_dashboard:
-    orientation: columns
-    vertical_layout: fill
+output: html_document
 ---
 
-RMD file for Website Sub page 2 - income/job/education and housing page
-
 ```{r setup, include=FALSE}
-library(flexdashboard)
-```
-
-```{r}
 library(tidyverse)
 library(janitor)
 library(stringr)
@@ -22,7 +13,7 @@ library(plotly)
 nhanes_df_cleaned = readRDS("nhanes_df_cleaned.rds")
 ```
 
-```{r}
+```{r, include=FALSE}
 page_2_df = 
   nhanes_df_cleaned |>
     select(id,
@@ -48,27 +39,105 @@ page_2_df =
     )
 
 view (page_2_df)
+
+eda_df =
+  page_2_df |>
+  filter(age >= 20) |>   # education here is the adult (20+) measure
+  mutate(
+    num_rooms = readr::parse_number(as.character(num_rooms)),
+    num_rooms = if_else(num_rooms %in% c(777, 999), NA, num_rooms),
+    household_size = readr::parse_number(as.character(household_size)),
+    persons_per_room = household_size / num_rooms,
+    across(
+      c(education, home_ownership, work_last_week),
+      \(x) if_else(as.character(x) %in% c("Refused", "Don't know"), NA, as.character(x))
+    )
+  )
+
+view (eda_df)
+
+edu_df =
+  eda_df |>
+  drop_na(education, home_ownership) |>
+  mutate(
+    education = fct_reorder(education, poverty_ratio, .na_rm = TRUE),
+    age_group = cut(age, c(20, 35, 50, 65, Inf), right = FALSE,
+                    labels = c("20-34", "35-49", "50-64", "65+"))
+  )
+
+view(edu_df)
+```
+
+# Section 1: Education and Housing
+
+```{r, echo = FALSE}
+edu_df |>
+  group_by(education) |>
+  summarize(
+    n = n(),
+    pct_own = 100 * mean(home_ownership == "Owned/being bought"),
+    median_rooms = median(num_rooms, na.rm = TRUE),
+    pct_crowded = 100 * mean(persons_per_room > 1, na.rm = TRUE)
+  ) |>
+  knitr::kable(digits = 1, caption = "Housing characteristics by education level",
+    col.names = c("Education", "N", "% Own", "Median rooms", "% Crowded"))
+```
+
+```{r,echo = FALSE}
+edu_df |>
+  count(education, home_ownership) |>
+  group_by(education) |>
+  mutate(prop = n / sum(n)) |>
+  ungroup() |>
+  plot_ly(
+    y = ~education, x = ~prop, color = ~home_ownership,
+    type = "bar", orientation = "h",
+    text = ~paste0("n = ", n), textposition = "none",
+    hovertemplate = "%{x:.1%}<br>%{text}"
+  ) |>
+  layout(
+    barmode = "stack",
+    font = list(family = '"News Cycle", "Arial Narrow", sans-serif'),
+    title = "Housing status by education",
+    xaxis = list(title = "Proportion", tickformat = ".0%"),
+    yaxis = list(title = "")
+  )
+```
+
+```{r, echo = FALSE}
+age_plot =
+  edu_df |>
+  ggplot(aes(y = education, fill = home_ownership)) +
+  geom_bar(position = "fill") +
+  facet_wrap(~ age_group) +
+  labs(x = "Proportion", y = NULL, fill = "Housing status",
+     title = "Housing status by education and age")
+
+ggplotly(age_plot) |>
+  layout(font = list(family = '"News Cycle", "Arial Narrow", sans-serif'), 
+         title = list(x = 0.5, xanchor = "center"))
 ```
 
 
-Column {data-width=650}
------------------------------------------------------------------------
-### Scatterplot 
-```{r}
-
+```{r, echo = FALSE}
+edu_df |>
+  drop_na(persons_per_room) |>
+  plot_ly(
+    y = ~education, x = ~persons_per_room,
+    type = "box", orientation = "h"
+  ) |>
+  layout(
+    title = "Crowding by education",
+    font = list(family = '"News Cycle", "Arial Narrow", sans-serif'),
+    xaxis = list(title = "People per room"),
+    yaxis = list(title = "")
+  )
 ```
 
-Column {data-width=650}
------------------------------------------------------------------------
-### Boxplot 
-```{r}
+# Section 2: Occupation and Housing
 
-```
 
-Column {data-width=650}
------------------------------------------------------------------------
-### Bar chart 
-```{r}
 
-```
 
+
+# Section 3: Income and Housing
