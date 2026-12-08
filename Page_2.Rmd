@@ -143,6 +143,22 @@ edu_df |>
 
 # Section 2: Occupation and Housing
 
+## A quick summary table before diving in
+
+```{r, echo = FALSE}
+eda_df |>
+  drop_na(work_last_week, home_ownership) |>
+  group_by(work_last_week) |>
+  summarize(
+    n = n(),
+    pct_own = 100 * mean(home_ownership == "Owned/being bought"),
+    median_rooms = median(num_rooms, na.rm = TRUE),
+    pct_crowded = 100 * mean(persons_per_room > 1, na.rm = TRUE)
+  ) |>
+  knitr::kable(digits = 1, caption = "Housing characteristics by employment status",
+    col.names = c("Employment status", "N", "% Own", "Median rooms", "% Crowded"))
+```
+
 ## Looking at housing status by employment   
 
 ```{r, echo = FALSE}
@@ -185,6 +201,22 @@ income_df =
   drop_na(poverty_ratio, home_ownership) |>
   mutate(income_group = cut(poverty_ratio, c(0, 1, 2, 4, 5), include.lowest = TRUE,
                             labels = c("0-1", ">1-2", ">2-4", ">4-5")))
+```
+
+## A quick summary table before diving in
+
+```{r, echo = FALSE}
+income_df |>
+  drop_na(income_group) |>
+  group_by(income_group) |>
+  summarize(
+    n = n(),
+    pct_own = 100 * mean(home_ownership == "Owned/being bought"),
+    median_rooms = median(num_rooms, na.rm = TRUE),
+    pct_crowded = 100 * mean(persons_per_room > 1, na.rm = TRUE)
+  ) |>
+  knitr::kable(digits = 1, caption = "Housing characteristics by income-to-poverty ratio",
+    col.names = c("Income-to-poverty ratio", "N", "% Own", "Median rooms", "% Crowded"))
 ```
 
 ## Income by housing status 
