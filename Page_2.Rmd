@@ -75,6 +75,10 @@ edu_df =
 view(edu_df)
 ```
 
+As much research has come to show, housing status, quality, and condition, are closely tied and related to an individuals health. In addition, having access to stable and adequate housing may differ by social and economic resources and status. The goal of this page is to explore how **education**, **occupation**, and **income** are related to housing among adults over the age of 20 in the 2017–2018 National Health and Nutrition Examination Survey (NHANES). 
+
+The investigations shown below focus on home ownership status, number of rooms in homes/apartments, and household crowding (having more than one person per room). These analyses are simply exploratory and unweighted, so they are descriptive of the NHANES participants and not all US adults. The patterns observed here are merely associations, not to be interpreted as causal effects.
+
 # Part 1: Education and Housing
 
 ## Summary Table  
