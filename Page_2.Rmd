@@ -43,13 +43,13 @@ page_2_df =
            reason_not_working,
            longest_job_type, 
            longest_job_months, 
-    )
+    ) |>
 
 view (page_2_df)
 
 eda_df =
   page_2_df |>
-  filter(age >= 20) |>   # education here is the adult (20+) measure
+  filter(age >= 20) |>
   mutate(
     num_rooms = readr::parse_number(as.character(num_rooms)),
     num_rooms = if_else(num_rooms %in% c(777, 999), NA, num_rooms),
@@ -98,6 +98,8 @@ edu_df |>
     col.names = c("Education", "N", "% Own", "Median rooms", "% Crowded"))
 ```
 
+The summary table above depicts the number of participants within each education category, the percentage of that group whose home is owned or being bought, the median number of rooms in the homes of that education group, and the percentage of that group who are considered "crowded" or living with more than 1 person per room. As seen here, the percentage of participants within each category who own or are buying their home generally increases with increasing education level, with the minor exception of a slightly larger percentage of those with <9th grade education owning compared to the percentage of participants with a 9-11th grade education. In addition, the HS/GED and some college/AA groups were nearly identical (58.6% and 58.4%). The median rooms in the home is 5 for all categories except those with at least a full college education, where the median is 6. Finally, the percentage of participants within each educational category who are considered "crowded" decreases as educational level increases. 
+
 ## Housing Status by Education 
 
 ```{r,echo = FALSE}
@@ -121,6 +123,8 @@ edu_df |>
   )
 ```
 
+As the bar chart here depicts, home ownership was most common among college graduates (71.4%) and least common among those with a 9–11th grade education (48.0%). As expected, renting shows the opposite pattern, with 27% of college graduates renting and 50% of those with a 9–11th grade education renting. The HS/GED and some college/AA groups look almost identical, and "other" arrangements are the most rare at every level of education.
+
 ## Housing Status by Education by Age Group 
 
 ```{r, echo = FALSE}
@@ -136,6 +140,8 @@ ggplotly(age_plot) |>
   layout(font = list(family = '"News Cycle", "Arial Narrow", sans-serif'), 
          title = list(x = 0.5, xanchor = "center"))
 ```
+
+
 
 ## Crowding by Education  
 
