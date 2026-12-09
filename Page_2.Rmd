@@ -306,7 +306,7 @@ The box plots above describe how home size varies with income. As shown, home si
 
 # Part 4: Bringing It All Together
 
-MINI INTRO
+Finally, part 4 of this section brings all of these factors together to see how they relate to home ownership in combination with each other. This section begins with a heat map of home ownership by education and income, and then moves into a comparison of home ownership by employment status across age groups.
 
 ## Home Ownership by Education and Income
 
@@ -331,7 +331,7 @@ ggplotly(heat_map) |>
   layout(font = list(family = '"News Cycle", "Arial Narrow", sans-serif'))
 ```
 
-DESCRIBE PLOT HERE
+The heat map above shows the percentage of homeowners in each combination of education status and income level. As seen, home ownership increases quickly with income at nearly every education level. The difference in percentage of homeowners between education levels within the same income group were smaller and less consistent however. An example of this is in the highest income group where home ownership ranged from 74% to 86%. In addition, college graduates did not have the highest percentage of home ownership in any income group. This suggests that some of the education pattern seen earlier may be related to differences in income level.
 
 ## Home Ownership by Employment and Age
 
@@ -359,6 +359,5 @@ ggplotly(line_plot) |>
          legend = list())
 ```
 
-DESCRIBE PLOT HERE
-
+The graph above depicts home ownership by age group and employment status. Seen here, home ownership generally increases with age, though differences in employment status were present within age groups. Participants looking for work had the lowest home ownership at every age where they could be compared. Working participants owned more often than those not working in every age category except 65+. This helps explain why non-workers are seen to have higher ownership overall, since the group likely includes many participants who are retired. The "has job, not at work" group shows an interesting pattern which could be partially due to its small size. 
 
