@@ -304,6 +304,61 @@ ggplotly(rooms_plot) |>
 
 The box plots above describe how home size varies with income. As shown, home size generally increased with income. The median number of rooms rose by one at each level, from 4 in the lowest income-to-poverty ratio group to 7 in the highest income-to-poverty ratio group. The middle half of homes also shifted upward, from 3–5 rooms among those with a ratio of 0–1 to 5–8 rooms among those with a ratio of >4-5. There is also considerable overlap in home size between groups, with both smaller and larger homes appearing in every income group.
 
-MAYBE ADD IN SOME 2 or 3 WAY PLOTS AT END 
+# Part 4: Bringing It All Together
+
+MINI INTRO
+
+## Home Ownership by Education and Income
+
+```{r, echo = FALSE}
+heat_map =
+  income_df |>
+  drop_na(education) |>
+  mutate(education = factor(education, levels = levels(edu_df$education))) |>
+  group_by(education, income_group) |>
+  summarize(
+    n = n(),
+    pct_own = 100 * mean(home_ownership == "Owned/being bought"),
+    .groups = "drop"
+  ) |>
+  ggplot(aes(x = income_group, y = education, fill = pct_own,)) +
+  geom_tile() +
+  geom_text(aes(label = round(pct_own)), color = "white") +
+  scale_fill_viridis_c(end = 0.8) +
+  labs(title = "Home Ownership by Education and Income", x = "Income-to-poverty ratio", y = "Education level", fill = "% Own")
+
+ggplotly(heat_map) |>
+  layout(font = list(family = '"News Cycle", "Arial Narrow", sans-serif'))
+```
+
+DESCRIBE PLOT HERE
+
+## Home Ownership by Employment and Age
+
+```{r, echo = FALSE}
+line_plot =
+  eda_df |>
+  drop_na(work_last_week, home_ownership) |>
+  mutate(age_group = cut(age, c(20, 35, 50, 65, Inf), right = FALSE,
+                         labels = c("20-34", "35-49", "50-64", "65+"))) |>
+  group_by(age_group, work_last_week) |>
+  summarize(
+    n = n(),
+    pct_own = 100 * mean(home_ownership == "Owned/being bought"),
+    .groups = "drop"
+  ) |>
+  filter(n >= 20) |>  
+  ggplot(aes(x = age_group, y = pct_own, color = work_last_week,
+             group = work_last_week,)) +
+  geom_line() +
+  geom_point() +
+  labs(title = "Home Ownership by Employment and Age", x = "Age group", y = "% Own", color = "Employment status")
+
+ggplotly(line_plot) |>
+  layout(font = list(family = '"News Cycle", "Arial Narrow", sans-serif'),
+         legend = list())
+```
+
+DESCRIBE PLOT HERE
 
 
