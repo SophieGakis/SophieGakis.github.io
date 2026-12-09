@@ -141,7 +141,7 @@ ggplotly(age_plot) |>
          title = list(x = 0.5, xanchor = "center"))
 ```
 
-
+The quadrants of bar charts above depict the same relationship as previously explored, just stratified by age group now. In the older age groups, home ownership tends to be more common, but education differences appeared in every age group. The college graduates had the highest ownership percentage in each age group, though they are nearly equal to the HS/GED participants among those in the 65 and older group. Among adults aged 20–34, those with less than a 9th grade education had a particularly small percentage of participants owning when compared with college graduates in the same age group.
 
 ## Crowding by Education  
 
@@ -159,6 +159,8 @@ edu_df |>
     yaxis = list(title = "")
   )
 ```
+
+The bow plots here show that crowding tended to decrease as education level increased. The median number of people per room dropped from 0.75 among those with less than a 9th grade education to about 0.44 among those with at least a college degree. The HS/GED and some college/AA groups both have a median number of people per room of 0.50. The groups with lower levels of education also had more spread within their data, with over a fourth of participants with less than a 9th grade education living with more than 1 person per room. There were some very crowded households that appear as outliers at every education level, particularly 9-11th grade, HS/GED, and some college/AA. 
 
 # Part 2: Occupation and Housing
 
@@ -180,6 +182,8 @@ eda_df |>
     col.names = c("Employment status", "N", "% Own", "Median rooms", "% Crowded"))
 ```
 
+The summary table above depicts the number of participants within each employment status category, the percentage of that group whose home is owned or being bought, the median number of rooms in the homes of that education group, and the percentage of that group who are considered "crowded" or living with more than 1 person per room. As shown, home ownership was the lowest among participants looking for work (41.1%). This employment category also had the highest percentage of crowding (18.5%). Ownership was highest among those with a job but not at work (64.5%) and those not working (64.2%). This observed higher ownership among non-workers may be partially due to age and retirement status. The median number of rooms was 5 for all groups except those with a job but not at work, who had a median of 6. It is worth noting that the employment categories  "looking for work" (n = 175) and "has job, not at work" (n = 110) are much smaller than the other two categories, so their estimates should be cautiously interpreted. 
+
 ## Housing Status by Employment   
 
 ```{r, echo = FALSE}
@@ -195,6 +199,8 @@ ggplotly(empl_plot) |>
   layout(font = list(family = '"News Cycle", "Arial Narrow", sans-serif'),
          title = list(x = 0.5, xanchor = "center"))
 ```
+
+The bar chart above depicts the relationship between housing status and employment status. Most employment categories look fairly equal in their breakdowns, though participants looking for work differs slightly with the highest proportion of renters (56%) and the lowest proportion of owners (around 41%). Among the other other three groups, ownership was about 65% among those with a job but not at work, 64% among those not working, and 57% among those currently working. As seen, "other" arrangements were rare in every group. It is of note that these differences may be partially attributed to age or income level, which this plot does not account for.
 
 ## Hours Worked by Housing Status  
 
@@ -213,6 +219,8 @@ ggplotly(hours_plot) |>
   layout(font = list(family = '"News Cycle", "Arial Narrow", sans-serif'),
          title = list(x = 0.5, xanchor = "center"))
 ```
+
+The box plots here show the number of hours worked last week by housing status. As seen, the hours worked last week were similar across housing statuses, with a median of 40 hours in all three groups. This likely reflects the high prevalence of a 9-5 job across all levels of home ownership. Home owners and renters had fairly comparable distributions, though the middle half of home owners worked slightly longer hours (35–48 hours) than renters (34–45 hours). Those middle half of with other housing arrangements showed more variation in their hours worked last week (29–49 hours). Overall, hours worked did not appear meaningfully different acorss housing status groups.
 
 # Part 3: Income and Housing
 
@@ -242,6 +250,8 @@ income_df |>
     col.names = c("Income-to-poverty ratio", "N", "% Own", "Median rooms", "% Crowded"))
 ```
 
+The summary table above depicts the number of participants within each income-to-poverty ratio category, the percentage of that group whose home is owned or being bought, the median number of rooms in the homes of that education group, and the percentage of that group who are considered "crowded" or living with more than 1 person per room. Here, income showed a very consistent relationship among all three housing measures. Home ownership proportion increased at every income level, ranging from 31.6% among those with an income-to-poverty ratio of 0–1 to 83.2% among those with an income-to-poverty ratio of greater than 4-5. The median number of rooms also increased steadily by 1 in each category, from 4 to 7. Crowding shows an opposite pattern, decreasing from 20.8% in the lowest income group to just 1.0% in the highest. For clarity, an income-to-poverty ratio of 1 is representative of the poverty line, and ratios above 5 are recorded as 5 in NHANES. 
+
 ## Income by Housing Status 
 
 ```{r, echo = FALSE}
@@ -257,6 +267,8 @@ ggplotly(income_plot) |>
          title = list(x = 0.5, xanchor = "center"))
 ```
 
+The box plots above show the income-to-poverty ratio by housing status. Evidently, homeowners tended to have higher incomes than renters or those with other arrangements. Their median income-to-poverty ratio was about 2.8, which is approximately double that of renters (1.45) and those with other arrangements (1.4). At least a quarter of owners were at the maximum recorded income-to-poverty ratio of 5. Despite this, the distributions still overlapped quite a bit, with all three groups spanning the full income-to-poverty ratio range.
+
 ## Housing Status by Income Group 
 
 ```{r, echo = FALSE}
@@ -271,6 +283,8 @@ ggplotly(incomegr_plot) |>
   layout(font = list(family = '"News Cycle", "Arial Narrow", sans-serif'),
          title = list(x = 0.5, xanchor = "center"))
 ```
+
+The bar graph above depicts housing status by income-to-poverty ratio group. As seen, home ownership proportion increased steadily within each income group, while renting simultaneously and expectedly declined. About 64% of those with an income-to-poverty ratio of 0–1 rented, compared with about 16% of those in the highest income-to-poverty ratio group. Over the same income-to-poverty ratio group range, ownership rose from about 32% to 83%. "Other" housing arrangements were the most uncommon overall but became even more uncommon with higher income, decreasing from about 5% to 1% over the span of income-to-poverty ratio groups.
 
 ## Home Size by Income Group 
 
@@ -288,5 +302,8 @@ ggplotly(rooms_plot) |>
          title = list(x = 0.5, xanchor = "center"))
 ```
 
+The box plots above describe how home size varies with income. As shown, home size generally increased with income. The median number of rooms rose by one at each level, from 4 in the lowest income-to-poverty ratio group to 7 in the highest income-to-poverty ratio group. The middle half of homes also shifted upward, from 3–5 rooms among those with a ratio of 0–1 to 5–8 rooms among those with a ratio of >4-5. There is also considerable overlap in home size between groups, with both smaller and larger homes appearing in every income group.
+
+MAYBE ADD IN SOME 2 or 3 WAY PLOTS AT END 
 
 
