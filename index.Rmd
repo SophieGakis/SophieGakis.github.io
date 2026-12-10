@@ -11,14 +11,15 @@ output:
 
 # Project Overview
 
-Housing is a well-recognized social determinant of health. Healthy People 2030 asserts that policies to make housing more affordable could improve health, as difficulties paying for housing is linked to poorer mental health and increased disease risk (Keene et al., 2015). Housing tenure, owner occupancy or tenancy (renting), may be of particular interest. There is some inconsistency in if homeownership improves mental health. At least one study demostrates that homeowners report better mental health than renters (Rahman & Steeb, 2024), indicating homeownership may have positive effects on financial stress and sense of control over housing that support well-being. Other studies show that a change in tenure status (i.e. going from renting to buying) may have small benefits for mental health in older adults or may not change long-term psychological distress at all (Courtin et al., 2018, Popham et al., 2015), while aspects of homeownership, such as mortgage strain, may actually contribute to isolation and depression (Keene et al., 2015). Changes in the relationship between housing tenure and mental health across time can aid in evaluating housing policy. 
+Housing is a well-recognized social determinant of health (Centers for Disease Control, n.d). Healthy People 2030 (Office of Disease Prevention and Health Promotion, n.d.) asserts that policies to make housing more affordable could improve health, as difficulties paying for housing is linked to poorer mental health and increased disease risk (Keene et al., 2015). Housing tenure, owner occupancy or tenancy (renting), may be of particular interest. 
 
-Housing tenure is not evenly distributed across the population, with one study indicating the average renter age at approximately 15 years younger than the average homeowner age (Rahman & Steeb, 2024). Additionally, The U.S. Census Bureau shows that home ownership is high among non-Hispanic White households, around 74 percent, while ownership among Black and Hispanic households falls below 50 percent.While comparisons of home ownership versus renting reflect ties to age, race and ethnicity, as well as income and employment, examining the how these characteristics overlap to impact housing tenure is an important step in order to study housing as an exposure in its own right. 
+Housing tenure is not evenly distributed across the population, with one study indicating the average renter age at approximately 15 years younger than the average homeowner age (Rahman & Steeb, 2024). Additionally, The U.S. Census Bureau (2026) shows that home ownership is high among non-Hispanic White households, around 74 percent, while ownership among Black and Hispanic households falls below 50 percent. While comparisons of home ownership versus renting reflect connections to age, race and ethnicity, as well as income and employment, examining the how these characteristics overlap to impact housing tenure is an important step in order to study housing as an exposure in its own right. 
 
-Questions and policies related to housing tenure and characteristics are pressing in the ever-changing economic environment, particularly for young adults. Overall homeownership rates have declined and the average age of first-time homeowners has increased. Renters are also facing rising costs, with more than half of renters spending 30 percent or more of income on housing and utilities. Large investors are also contributing to a changing housing market landscape. In 2015, large institutional investors held upwards of 300,000 single family homes, and that has continued to rise, with certain metro areas more affected. 
+Questions and policies related to housing tenure and characteristics are pressing in an ever-changing economic environment, particularly for young adults. Overall, home ownership rates have declined and the average age of first-time homeowners has increased (Joint Center for Housing Studies, 2025, National Association of Realtors, 2025). Renters are also facing rising costs, with more than half of renters spending 30 percent or more of income on housing and utilities (Joint Center for Housing Studies, 2026, U.S. Government Accountability Office, 2026). Large investors are also contributing to a changing housing market landscape. In 2015, large institutional investors held upwards of 300,000 single family homes, and that has continued to rise, with certain metro areas more affected (U.S. Government Accountability Office, 2024). As these contributing factors do not affect all groups equally, it is important to quantify which groups may face the greatest barriers to ownership. 
 
+As a social determinant of health, housing tenure and associated factors appear to influence mental health, particularly depression. However, the literature is inconsistent in if home ownership improves mental health. Studies demonstrates that homeowners have better mental health or less risk for depression than renters (Ettman et al., 2021, Rahman & Steeb, 2024), indicating home ownership may have positive effects on financial stress and sense of control over housing that support well-being, while housing insecurity may have negative effects on mental health in renters (Talmalsky et al., 2023). Other studies show that a change in tenure status (i.e. going from renting to buying) may have small benefits for mental health in older adults or may not change long-term psychological distress at all (Courtin et al., 2018, Popham et al., 2015), while aspects of home ownership, such as mortgage strain, may actually contribute to isolation and depression (Keene et al., 2015). Considering mental health within analyses of housing tenure and sociodemographics continues to be warranted. Additionally, changes in the relationship between housing tenure and mental health across time can aid in evaluating housing policy. 
 
-This project provides an exploratory analyses of home ownership or renting status and other household-related characteristics across demographic information, including age, race, education, income, and job information. It also examines depression symptoms across housing ownership or renting status and...
+As such, this project provides an exploratory analyses of home ownership or renting status and other household-related characteristics across demographic information, including age, race, education, income, and job information, among adults in the United States. It also examines depression symptoms across housing ownership or renting status and sociodemographic factors. It aims to identify groups that may be most affected by barriers to home ownership and lays groundwork for future research that can further housing tensure as an exposure of interest. 
 
 # Data Source
 <img src="images/NHANES-Trademark.png" style="width:75%">
@@ -31,7 +32,7 @@ About 5,000 adults and children across the United States are surveyed each year.
 
 Data from NHANES are publicly available for download and analyses. Identifiable information is removed in publicly available data to maintain participants' confidentiality. 
 
-Data used in this project was drawn from the NHANES 2017-2018 survey as this provided more robust housing-related information. 
+Data used in this project was drawn from the NHANES 2017-2018 survey as this provided more robust housing-related information, as well as a depression screener. The 2017-2017 data will provide a pre-pandemic baseline before other contributing factors impacted home ownership, such as a rise in borrowing costs and recent decline in young adult home ownership.   
 
 Additional information on the NHANES and its data can be found [here](https://www.cdc.gov/nchs/nhanes/index.html).
 
@@ -41,5 +42,10 @@ Additional information on the NHANES and its data can be found [here](https://ww
 * Katering Dunn (kad2243)
 * Sophie Gakis (sig2127)
 * Cristin Holland (cmh2275)
+
+
+# References 
+
+
 
 
