@@ -50,18 +50,35 @@ Once we had chosen our variables and subsets of data, we were able to use the "n
 
 Next came the data cleaning and tidying process. This began by left joining the 5 subsets into one larger set by the participant identifier variable (SEQN). We then selected our previously picked out variables of interest from this merged set, and then renamed them so they were more straight forward for us to continue using in analyses. We then rounded numeric variables to whole numbers and converted the appropriate "refused" and "don't know" variable values into "NA". Finally, we made sure that all numeric variables were properly coded as numeric, and that all factor variables were properly labeled and ordered as such. 
 
-**TALK ABOUT THE DEPRESSION VARIABLE CLEANING PROCESS HERE**
+**TALK ABOUT THE DEPRESSION VARIABLE CREATION/CLEANING PROCESS HERE**
 
 # Exploratory analysis
 
 ## Visualizations, summaries, and exploratory statistical analyses 
 
-Justify the steps you took, and show any major changes to your ideas.
+We used our chosen variables to conduct exploratory analyeses of various questions within each relationship category as detailed below. 
+
+### Demographics and Housing: 
+
+### Education, Occupation, Income, and Housing:
+
+This analysis was restricted to adults aged 20 and older, since the education variable is only collected for adults over 20. We examined three housing outcomes here: home ownership, home size (number of rooms), and crowding (more than one person per room). For each exposure variable of education, employment, and income, we started with a summary table of sample size, percent owning, median rooms, and percent crowded, then used bar graphs and box plots for visualizations aimed at answering the desired questions.
+
+In terms of education and housing, some trends seen were that home ownership generally increased with education level, and crowding in the home generally decreased with education level. Looking at occupation and housing, participants looking for work had the lowest home ownership percentage, and the highest crowding percentage. Home ownership was higher among those not working than among those working, which likely reflects retired adults owning homes. Finally, some the income and housing findings showed the strongest relationship, with ownership rising steadily through income-to-poverty ratio groups, and home crowding falling across those same groups.
+
+Because these three exposure variables are also related, we also examined them together. This combined analysis was not an original plan, though after exploring the first three analyses individually we thought it would be interesting to combine some of them at the end to get a more complete picture of the relationships. A heat map depicted that home ownership increased with income at nearly all education levels, though education differences within each income group were smaller. This suggested that much of the education pattern may be due to income level. Finally, a line plot showed that people looking for work had the lowest ownership at every age, and the advantage that working gives individuals in terms of home ownership compared to individuals not working did not hold in the 65 and older age group.
+
+### Mental Health and Housing: 
+
 
 # Discussion
 
 ## Our findings, expectations, and insights 
 
 What were your findings? Are they what you expect? What insights into the data can you make?
+
+All of our analyses are simply exploratory and unweighted in nature, so they aim to describe only the NHANES participants and not the entire US population. As such, our results are only to be looked at associations, not as causal effects. 
+
+**ADD TO THIS**
 
 
