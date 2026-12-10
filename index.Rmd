@@ -7,19 +7,28 @@ output:
 ---
 
 
+<img src="images/house and keys photo.jpg" style="width:75%">
 
 # Project Overview
 
 Housing is a social determinant of physical and mental health. Homeowners frequently report better mental health compared to renters, but housing is often used a covariate in analyses rather than an exposure of interest. However, housing ownership is not distrubted evenly across sociodemographic groups, with ownership often higher in older, White, and female sociodemographic groups. 
 
-This project provides an exploratory analyses of home ownership or renting status across demographic information, including age, race, education, income, household size, and job information. It also examines depression symptoms across housing ownership or renting status and...
+This project provides an exploratory analyses of home ownership or renting status and other household-related characteristics across demographic information, including age, race, education, income, and job information. It also examines depression symptoms across housing ownership or renting status and...
 
 # Data Source
 <img src="images/NHANES-Trademark.png" style="width:75%">
 
 This project uses data from the National Health and Nutrition Examination Survey (NHANES). NHANES is a national survey that assesses the health and nutrition of adults and children in the United States. 
 
-Data was drawn from the NHANES 2017-2018 survey. 
+The program began as a series od surveys focused on different population groups and health topics in the early 1960s. NHANES has been conducted continuously since 1999 through the CDC's National Center for Health Statistics (NCHS).The NHANES can focus on various health measurements to meet changing needs for information.
+
+About 5,000 adults and children across the United States are surveyed each year. Participants are invited to participate through a random, scientific selection process. This ensures the yearly sample accurately represents the health and nutrition of the population across the United States. NHANES includes interviews about health, diet, and personal, social, and economic characteristics. Additional data collected may include dental exams and health and body measurements, as well as laboratory tests. 
+
+Data from NHANES are publicly available for download and analyses. Identifiable information is removed in publicly available data to maintain participants' confidentiality. 
+
+Data used in this project was drawn from the NHANES 2017-2018 survey as this provided more robust housing-related information. 
+
+Additional information on the NHANES and its data can be found [here](https://www.cdc.gov/nchs/nhanes/index.html).
 
 # The Team 
 
