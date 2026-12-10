@@ -11,7 +11,7 @@
 
 
 
-<title>Report</title>
+<title>Report: Housing Statuses by Selected Demographic, Employment, and Mental Health Variables: A 2017-2018 NHANES Exploratory Data Analysis</title>
 
 <script src="site_libs/header-attrs-2.32/header-attrs.js"></script>
 <script src="site_libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
@@ -280,38 +280,114 @@ $(document).ready(function () {
 
 
 
-<h1 class="title toc-ignore">Report</h1>
+<h1 class="title toc-ignore">Report: Housing Statuses by Selected
+Demographic, Employment, and Mental Health Variables: A 2017-2018 NHANES
+Exploratory Data Analysis</h1>
 
 </div>
 
 
-<p>The written report produced by your team is central to this project.
-This will detail how you completed your project, and should cover data
-collection and cleaning, exploratory analyses, alternative strategies,
-descriptions of approaches, and a discussion of results. We anticipate
-that your project will change somewhat over time; these changes and the
-reasons for them should be documented! You will write one report
-document per group, and be sure to include all group member names in the
-document.</p>
-<p>Your report should include the following topics. Depending on your
-project type the amount of discussion you devote to each of them will
-vary:</p>
-<p>Motivation: Provide an overview of the project goals and motivation.
-Related work: Anything that inspired you, such as a paper, a web site,
-or something we discussed in class. Initial questions: What questions
-are you trying to answer? How did these questions evolve over the course
-of the project? What new questions did you consider in the course of
-your analysis? Data: Source, scraping method, cleaning, etc. Exploratory
-analysis: Visualizations, summaries, and exploratory statistical
-analyses. Justify the steps you took, and show any major changes to your
-ideas. Additional analysis: If you undertake formal statistical
-analyses, describe these in detail Discussion: What were your findings?
-Are they what you expect? What insights into the data can you make?</p>
-<p>As this will be your only chance to describe your project in detail,
-make sure that your report is a standalone document that fully describes
-your process and results. We also expect you to write high-quality code
-that is understandable to an outside reader. Coding collaboratively and
-actively reviewing code within the team will help with this!</p>
+<p>Group members: Katherine Dunn (kad2243), Cristin Holland (cmh2275),
+Stephanie Chuquipul Calderon (sgc2153), and Sophie Gakis (sig2127)</p>
+<div id="motivation" class="section level1">
+<h1>Motivation</h1>
+<div id="an-overview-of-the-projects-goals-and-motivations"
+class="section level2">
+<h2>An overview of the projects goals and motivations</h2>
+<p>With a ever-evolving economic and social environment in the United
+States (US), it is of interest of many individuals, particularly young
+people in non-permanent housing situations, to understand the state of
+housing and thr individuals market in the US. It is of interest sine it
+is a core piece of stability for an individual or group of individuals,
+especially in regard to health, though having access to stable and
+adequate housing is not equal across the US. With renting becoming
+apparently more common and home ownership declining due to corporate
+property ownership and rising housing costs, it is important to quantify
+who is most effected by the barriers to ownership. Given this, this
+project is an exploratory data analysis of how housing status is related
+to various demographic, socioeconomic, employment, and mental health
+characteristics among adults in the US, using data from the 2017-2018
+National Health and Nutrition Examination Survey (NHANES).</p>
+</div>
+</div>
+<div id="related-work" class="section level1">
+<h1>Related work</h1>
+<div
+id="anything-that-inspired-you-such-as-a-paper-a-web-site-or-something-we-discussed-in-class."
+class="section level2">
+<h2>Anything that inspired you, such as a paper, a web site, or
+something we discussed in class.</h2>
+</div>
+</div>
+<div id="questions" class="section level1">
+<h1>Questions:</h1>
+<div id="our-initial-ideas-their-evolution-and-the-final-results"
+class="section level2">
+<h2>Our initial ideas, their evolution, and the final results</h2>
+<p>Knowing that our initial goals for this project were to explore how
+housing status (renting vs. owning) is related to various demographic,
+socioeconomic, employment, and mental health characteristics, we aimed
+to answer the following questions:</p>
+<ul>
+<li></li>
+</ul>
+</div>
+</div>
+<div id="data" class="section level1">
+<h1>Data</h1>
+<div id="sources-scraping-cleaning-etc." class="section level2">
+<h2>Sources, scraping, cleaning, etc.</h2>
+<p>Our original data source was The National Survey of Children’s Health
+(NSCH) by the U.S. Census Bureau. We were originally planning on using
+demographic, housing, and mental health variables from this data set to
+help answer our motivating questions for the project, though we ran into
+a roadblock when trying to extract individual level data from the set.
+After some trial and error, we decided to pivot to data that we were
+familiar with, and that we already knew was presented at the individual
+level. Thus, the data source for our project is the National Health and
+Nutrition Examination Survey (NHANES). We chose the 2017-2018 NHANES
+data set due to it containing many more detailed housing questions than
+some of the more recent data sets.</p>
+<p>We began by looking through the overall data set and making note of
+specific subsections and variables that we thought would be of use for
+our analyses. NHANES has 6 main subsections of data to choose from:
+demographic, dietary, examination, laboratory, questionnaire, and
+limited access data. We chose our variables from subsets within the
+demographics and questionnaire data.</p>
+<p>Once we had chosen our variables and subsets of data, we were able to
+use the “nhanesA” R package to download our 5 chosen sets (demographics,
+housing questionnaire, income questionnaire, occupation questionnaire,
+and depression questionnaire) directly from the NHANES website.</p>
+<p>Next came the data cleaning and tidying process. This began by left
+joining the 5 subsets into one larger set by the participant identifier
+variable (SEQN). We then selected our previously picked out variables of
+interest from this merged set, and then renamed them so they were more
+straight forward for us to continue using in analyses. We then rounded
+numeric variables to whole numbers and converted the appropriate
+“refused” and “don’t know” variable values into “NA”. Finally, we made
+sure that all numeric variables were properly coded as numeric, and that
+all factor variables were properly labeled and ordered as such.</p>
+<p><strong>TALK ABOUT THE DEPRESSION VARIABLE CLEANING PROCESS
+HERE</strong></p>
+</div>
+</div>
+<div id="exploratory-analysis" class="section level1">
+<h1>Exploratory analysis</h1>
+<div id="visualizations-summaries-and-exploratory-statistical-analyses"
+class="section level2">
+<h2>Visualizations, summaries, and exploratory statistical analyses</h2>
+<p>Justify the steps you took, and show any major changes to your
+ideas.</p>
+</div>
+</div>
+<div id="discussion" class="section level1">
+<h1>Discussion</h1>
+<div id="our-findings-expectations-and-insights" class="section level2">
+<h2>Our findings, expectations, and insights</h2>
+<p>What were your findings? Are they what you expect? What insights into
+the data can you make?</p>
+</div>
+</div>
 
 
 
