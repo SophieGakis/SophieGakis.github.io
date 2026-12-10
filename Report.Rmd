@@ -21,7 +21,22 @@ With a ever-evolving economic and social environment in the United States (US), 
 
 Knowing that our initial goals for this project were to explore how housing status (renting vs. owning) is related to various demographic, socioeconomic, employment, and mental health characteristics, we aimed to answer the following questions: 
 
-* 
+### Demographics and Housing: 
+
+### Education, Occupation, Income, and Housing: 
+
+* How does home ownership status vary with education level?
+* Does this education-ownership pattern hold within different age groups?
+* How does crowding in the home vary by education level? 
+* How does home ownership status vary with employment status? 
+* Do people who rent and people who own work different numbers of hours?
+* Do homeowners have higher incomes than renters?
+* How do the proportions of owners, renters, etc., change across income groups?
+* How does home size vary with income group? 
+* Does the education pattern in ownership remain after accounting for income? 
+* Do employment differences in ownership remain within different age groups? 
+
+### Mental Health and Housing: 
 
 # Data
 
