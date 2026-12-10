@@ -13,9 +13,9 @@ With a ever-evolving economic and social environment in the United States (US), 
 
 # Related work
 
-## Anything that inspired you, such as a paper, a web site, or something we discussed in class.
+## Anything that inspired you, such as a paper, a web site, or something we discussed in class 
 
-# Questions: 
+# Questions
 
 ## Our initial ideas, their evolution, and the final results 
 
