@@ -1,10 +1,11 @@
 ---
-title: "Page 3 - depression and housing page (Kate)"
+title: "Mental Health Outcomes and Housing"
 output: html_document
 ---
 
-RMD file for Website Sub page 3 - depression and housing page 
 
-use this to pull the clean data set to work from: nhanes_df_cleaned = readRDS("nhanes_df_cleaned.rds")
 
-Test 
+```{r}
+ nhanes_df_cleaned = readRDS("nhanes_df_cleaned.rds")
+```
+ 
