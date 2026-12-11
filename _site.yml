@@ -11,6 +11,8 @@ navbar:
       href: Page_2.html
     - text: "Mental Health"
       href: Page_3.html
+    - text: "Report"
+      href: Report.html
     - icon: fa-envelope fa-lg
       href: mailto:<kad2243@columbia.edu>
     - icon: fa-github fa-lg
