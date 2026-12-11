@@ -147,5 +147,22 @@ ggplot(long_df, aes(y = item, fill = response)) +
        x = "Proportion", y = NULL)
 ```
 
+## Modeling Depression Scores
+
+```{r, echo = FALSE, warning=FALSE, message = FALSE, fig.align="center"}
+## LM
+library(broom)
+library(ggeffects)
+
+#GLM using sort of count data - using poisson
+glm1 <- glm(depression_score ~ home_ownership + gender + age +
+              race_eth + poverty_ratio,
+            family = quasipoisson, data = nhanes_df_phq9)
+
+tidy(glm1, conf.int = TRUE, exponentiate = TRUE)
+
+plot(ggpredict(glm1, terms = "home_ownership"))
+```
+
 
 ### References
