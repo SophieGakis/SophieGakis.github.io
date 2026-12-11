@@ -21,16 +21,27 @@ A composite score is generate which assesses depression severity:
 
 ![](images/phq9_chart.jpeg)
 
-## Housing and Depression Score
+## Housing, Income, Poverty, and Depression Score
 
-Unadjusted depression score is shown
+Overall depression score is shown against housing tenure, income, and poverty index seperately. 
 
-```{r echo= FALSE}
+```{r echo= FALSE, message= FALSE}
+#Library imports
+library(tidyverse)
+
 #Import data sets for analysis
 nhanes_df_cleaned = readRDS("nhanes_df_cleaned.rds")
 nhanes_df_phq9 = readRDS("nhanes_df_phq9.rds")
 ``` 
  
+```{r, echo = FALSE, warning=FALSE, fig.align="center"}
+nhanes_df_phq9%>%
+  filter(!is.na(home_ownership)) %>%
+  ggplot(aes(x = home_ownership, y = depression_score, fill = home_ownership)) +
+  geom_violin() +
+  theme(legend.position = "none")+
+  labs(title = "Depression Score Distribution by Home Tenure")
+```
  
  
 ### References
