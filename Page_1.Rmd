@@ -1,8 +1,407 @@
 ---
-title: "Page 1 - demographics and housing page (Stephanie)"
+title: "Demographics and Housing Tenure"
 output: html_document
 ---
 
-RMD file for Website Sub page 1 - demographics and housing page 
+```{r setup, include=FALSE}
+library(tidyverse)
+library(plotly)
 
-use this to pull the clean data set to work from: nhanes_df_cleaned = readRDS("nhanes_df_cleaned.rds")
+nhanes_df_cleaned = readRDS("nhanes_df_cleaned.rds")
+
+demographics_df =
+  nhanes_df_cleaned |>
+  filter(age >= 18) |>
+  mutate(
+    age_group = cut(
+      age,
+      breaks = c(18, 35, 50, 65, Inf),
+      right = FALSE,
+      labels = c("18–34", "35–49", "50–64", "65+")
+    )
+  )
+```
+## Overview
+
+How does housing tenure differ across demographic groups? This page
+explores age, race/ethnicity, sex, and marital status using NHANES
+2017–2018 data.
+
+Of 5,856 participants ages 18 and older, 346 had missing housing-tenure
+information, leaving 5,510 participants for the main housing comparisons.
+The marital-status analysis is restricted to participants ages 20 and
+older with available marital-status information.
+
+Housing tenure describes whether participants live in homes that are
+owned/being bought, rented, or classified as other. It does not establish
+whether the participant personally owns the home. All analyses are
+exploratory and unweighted, describing the sampled participants rather
+than estimating national population percentages.
+
+Hover over the interactive charts to see counts and percentages.
+
+```{r initial-checks, include=FALSE}
+# Number of adult participants
+nrow(demographics_df)
+
+# Housing categories, including missing responses
+demographics_df |>
+  count(home_ownership, .drop = FALSE)
+```
+
+```{r analysis-sample, echo=FALSE}
+housing_demo_df =
+  demographics_df |>
+  filter(!is.na(home_ownership))
+
+housing_demo_df |>
+  count(home_ownership) |>
+  mutate(percent = 100 * n / sum(n)) |>
+  knitr::kable(
+    digits = 1,
+    col.names = c("Housing status", "Participants", "Percent"),
+    caption = "Housing tenure among participants ages 18+ with available housing data"
+  )
+```
+
+## Housing Tenure by Age
+
+```{r housing-by-age, echo=FALSE, message=FALSE, warning=FALSE}
+age_housing_summary =
+  housing_demo_df |>
+  count(age_group, home_ownership) |>
+  group_by(age_group) |>
+  mutate(
+    total = sum(n),
+    percent = 100 * n / total,
+    hover_text = paste0(
+      "Age: ", age_group,
+      "<br>Housing: ", home_ownership,
+      "<br>Participants: ", n,
+      "<br>Group total: ", total,
+      "<br>Percent: ", round(percent, 1), "%"
+    )
+  ) |>
+  ungroup()
+
+age_plot =
+  ggplot(
+    age_housing_summary,
+    aes(
+      x = age_group,
+      y = percent,
+      fill = home_ownership,
+      text = hover_text
+    )
+  ) +
+  geom_col() +
+  scale_y_continuous(
+    labels = scales::label_number(suffix = "%")
+  ) +
+  scale_fill_manual(
+    values = c(
+      "Owned/being bought" = "#377EB8",
+      "Rented" = "#FF7F00",
+      "Other" = "#999999"
+    )
+  ) +
+  labs(
+    x = "Age group",
+    y = "Percentage within age group",
+    fill = "Housing tenure",
+    title = "Housing tenure across age groups"
+  ) +
+  theme_minimal(base_size = 12)
+
+ggplotly(age_plot, tooltip = "text") |>
+  layout(
+    legend = list(orientation = "h", x = 0, y = -0.2),
+    margin = list(b = 120)
+  )
+```
+
+The proportion living in owned/being-bought homes increased across
+age groups, from 40.6% among participants ages 18–34 to 54.9% among
+those ages 35–49, 66.6% among those ages 50–64, and 73.7% among those
+ages 65 and older. Renting showed the opposite pattern, declining
+from 56.3% in the youngest group to 23.7% in the oldest group.
+These cross-sectional comparisons describe different age groups;
+they do not track individuals moving from renting to ownership.
+
+## Housing Tenure by Race and Ethnicity
+
+```{r housing-by-race, echo=FALSE, message=FALSE, warning=FALSE}
+race_housing_summary =
+  housing_demo_df |>
+  filter(!is.na(race_eth_asian)) |>
+  count(race_eth_asian, home_ownership) |>
+  group_by(race_eth_asian) |>
+  mutate(
+    total = sum(n),
+    percent = 100 * n / total,
+    hover_text = paste0(
+      "Race/ethnicity: ", race_eth_asian,
+      "<br>Housing: ", home_ownership,
+      "<br>Participants: ", n,
+      "<br>Group total: ", total,
+      "<br>Percent: ", round(percent, 1), "%"
+    )
+  ) |>
+  ungroup()
+
+race_plot =
+  ggplot(
+    race_housing_summary,
+    aes(
+      x = race_eth_asian,
+      y = percent,
+      fill = home_ownership,
+      text = hover_text
+    )
+  ) +
+  geom_col() +
+  coord_flip() +
+  scale_y_continuous(
+    labels = scales::label_number(suffix = "%")
+  ) +
+  scale_fill_manual(
+    values = c(
+      "Owned/being bought" = "#377EB8",
+      "Rented" = "#FF7F00",
+      "Other" = "#999999"
+    )
+  ) +
+  labs(
+    x = NULL,
+    y = "Percentage within racial/ethnic group",
+    fill = "Housing tenure"
+  ) +
+  theme_minimal(base_size = 12)
+
+ggplotly(race_plot, tooltip = "text") |>
+  layout(
+    legend = list(orientation = "h", x = 0, y = -0.25),
+    margin = list(l = 150, b = 120)
+  )
+```
+NH = non-Hispanic. NHANES 2017–2018; adults ages 18+.
+Percentages are unweighted and calculated within each racial/ethnic group.
+
+Housing tenure varied across racial and ethnic groups. The proportion
+living in owned/being-bought homes was highest among non-Hispanic
+White participants (70.9%), followed by non-Hispanic Asian participants
+(65.7%). The corresponding proportions were 52.3% among Mexican American
+participants, 52.3% among Other/Multiracial participants, 47.2% among
+non-Hispanic Black participants, and 46.4% among Other Hispanic
+participants. These unadjusted comparisons do not account for
+differences in age, income, or other characteristics across groups.
+
+## Housing Tenure by Marital Status
+
+```{r housing-by-marital-status, echo=FALSE, message=FALSE, warning=FALSE}
+marital_housing_summary =
+  housing_demo_df |>
+  filter(age >= 20, !is.na(marital_status)) |>
+  count(marital_status, home_ownership) |>
+  group_by(marital_status) |>
+  mutate(
+    total = sum(n),
+    percent = 100 * n / total,
+    hover_text = paste0(
+      "Marital status: ", marital_status,
+      "<br>Housing: ", home_ownership,
+      "<br>Participants: ", n,
+      "<br>Group total: ", total,
+      "<br>Percent: ", round(percent, 1), "%"
+    )
+  ) |>
+  ungroup()
+
+marital_plot =
+  ggplot(
+    marital_housing_summary,
+    aes(
+      x = marital_status,
+      y = percent,
+      fill = home_ownership,
+      text = hover_text
+    )
+  ) +
+  geom_col() +
+  coord_flip() +
+  scale_y_continuous(
+    labels = scales::label_number(suffix = "%")
+  ) +
+  scale_fill_manual(
+    values = c(
+      "Owned/being bought" = "#377EB8",
+      "Rented" = "#FF7F00",
+      "Other" = "#999999"
+    )
+  ) +
+  labs(
+    x = NULL,
+    y = "Percentage within marital-status group",
+    fill = "Housing tenure"
+  ) +
+  theme_minimal(base_size = 12)
+
+ggplotly(marital_plot, tooltip = "text") |>
+  layout(
+    legend = list(orientation = "h", x = 0, y = -0.25),
+    margin = list(l = 150, b = 120)
+  )
+```
+NHANES 2017–2018; adults ages 20+.
+Percentages are unweighted and calculated within each marital-status group.
+
+Among participants ages 20 and older with available marital-status
+and housing data, those who were married (70.9%) or widowed (67.7%)
+most frequently lived in owned/being-bought homes. This proportion
+was lower among divorced participants (54.2%), never-married
+participants (45.4%), separated participants (41.6%), and participants
+living with a partner (35.4%). Renting was most common among those
+living with a partner (62.2%) or separated (57.9%). Differences in age
+and economic circumstances may contribute to these patterns; these
+comparisons do not establish an effect of marital status on housing.
+
+## Housing Tenure by Sex
+
+```{r housing-by-sex, echo=FALSE, message=FALSE, warning=FALSE}
+sex_housing_summary =
+  housing_demo_df |>
+  filter(!is.na(gender)) |>
+  count(gender, home_ownership) |>
+  group_by(gender) |>
+  mutate(
+    total = sum(n),
+    percent = 100 * n / total,
+    hover_text = paste0(
+      "Sex: ", gender,
+      "<br>Housing: ", home_ownership,
+      "<br>Participants: ", n,
+      "<br>Group total: ", total,
+      "<br>Percent: ", round(percent, 1), "%"
+    )
+  ) |>
+  ungroup()
+
+sex_plot =
+  ggplot(
+    sex_housing_summary,
+    aes(
+      x = gender,
+      y = percent,
+      fill = home_ownership,
+      text = hover_text
+    )
+  ) +
+  geom_col() +
+  scale_y_continuous(
+    labels = scales::label_number(suffix = "%")
+  ) +
+  scale_fill_manual(
+    values = c(
+      "Owned/being bought" = "#377EB8",
+      "Rented" = "#FF7F00",
+      "Other" = "#999999"
+    )
+  ) +
+  labs(
+    x = "Sex",
+    y = "Percentage within sex group",
+    fill = "Housing tenure"
+  ) +
+  theme_minimal(base_size = 12)
+
+ggplotly(sex_plot, tooltip = "text") |>
+  layout(
+    legend = list(orientation = "h", x = 0, y = -0.2),
+    margin = list(b = 120)
+  )
+```
+
+NHANES 2017–2018; adults ages 18+. Percentages are unweighted
+and calculated within each sex group.
+
+Housing tenure differed little by sex in this sample. Among male
+participants, 59.7% lived in owned/being-bought homes, compared with
+58.4% of female participants. Renting was reported by 37.7% of male
+participants and 39.5% of female participants. These are unadjusted
+descriptive comparisons.
+
+## Housing Tenure by Race/Ethnicity Within Age Groups
+
+```{r housing-race-age, echo=FALSE, message=FALSE, warning=FALSE}
+race_age_summary =
+  housing_demo_df |>
+  filter(!is.na(race_eth_asian), !is.na(age_group)) |>
+  group_by(age_group, race_eth_asian) |>
+  summarize(
+    n = n(),
+    percent_owned = 100 * mean(
+      home_ownership == "Owned/being bought"
+    ),
+    .groups = "drop"
+  ) |>
+  mutate(
+    hover_text = paste0(
+      "Age: ", age_group,
+      "<br>Race/ethnicity: ", race_eth_asian,
+      "<br>Participants: ", n,
+      "<br>Owned/being bought: ",
+      round(percent_owned, 1), "%"
+    )
+  )
+
+race_age_plot =
+  ggplot(
+    race_age_summary,
+    aes(
+      x = percent_owned,
+      y = race_eth_asian,
+      text = hover_text
+    )
+  ) +
+  geom_point(size = 3, color = "#377EB8") +
+  facet_wrap(~ age_group, ncol = 2) +
+  scale_x_continuous(
+    limits = c(0, 100),
+    breaks = c(0, 50, 100),
+    labels = scales::label_number(suffix = "%")
+  ) +
+  labs(
+    x = "Percentage living in owned/being-bought homes",
+    y = NULL
+  ) +
+  theme_minimal(base_size = 11)
+
+ggplotly(race_age_plot, tooltip = "text", height = 650) |>
+  layout(margin = list(l = 150, b = 80))
+```
+
+NH = non-Hispanic. NHANES 2017–2018; adults ages 18+.
+Percentages are unweighted and calculated within each age and
+racial/ethnic group. Hover over points to see subgroup sample sizes.
+Small subgroups should be interpreted cautiously.
+
+Racial and ethnic differences in housing tenure remained visible within
+broad age groups. Among participants ages 18–34, 49.9% of non-Hispanic
+White participants and 24.8% of non-Hispanic Black participants lived in
+owned/being-bought homes. Among those ages 65 and older, the corresponding
+percentages were 82.4% and 60.9%.
+
+The patterns also varied across Hispanic groups. For example, among
+participants ages 65 and older, 70.6% of Mexican American participants
+lived in owned/being-bought homes, compared with 55.4% of participants
+classified as Other Hispanic.
+
+These comparisons suggest that the overall racial/ethnic differences
+are not solely attributable to the distribution across these broad age
+categories. However, they do not account for differences in income,
+education, location, or age within each category. Subgroup sizes ranged
+from 53 to 706 participants, and small differences should be interpreted
+cautiously.
+
+
+

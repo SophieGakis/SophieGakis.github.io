@@ -31,6 +31,16 @@ Knowing that our initial goals for this project were to explore how housing stat
 
 ### Demographics and Housing: 
 
+* How does housing tenure vary across age groups?
+* How does housing tenure differ across racial and ethnic groups?
+* How does housing tenure differ by sex and marital status?
+* Do racial and ethnic differences in the proportion living in
+  owned/being-bought homes remain visible within broad age groups?
+
+We began with separate demographic comparisons, then extended the
+analysis to examine race/ethnicity within age groups after observing
+a strong age pattern in housing tenure.
+
 ### Education, Occupation, Income, and Housing: 
 
 * How does home ownership status vary with education level?
@@ -62,11 +72,70 @@ Next came the data cleaning and tidying process. This began by left joining the 
 
 # Exploratory analysis
 
+
 ## Visualizations, summaries, and exploratory statistical analyses 
 
 We used our chosen variables to conduct exploratory analyeses of various questions within each relationship category as detailed below. 
 
 ### Demographics and Housing: 
+
+The demographic analysis included participants ages 18 and older.
+Of 5,856 eligible participants, 346 lacked housing-tenure information,
+leaving 5,510 participants for the main comparisons. Analyses excluded
+participants missing the demographic variable being examined. The
+marital-status comparison was restricted to participants ages 20 and
+older with available responses, yielding 5,243 participants.
+
+Housing tenure was categorized as owned/being bought, rented, or other.
+This variable describes the participant's household housing tenure,
+rather than establishing that the participant personally owns the home.
+Age was grouped as 18–34, 35–49, 50–64, and 65+. We retained the six
+race/ethnicity categories that distinguish non-Hispanic Asian participants.
+Although the cleaned dataset names one variable "gender," we labeled
+the corresponding analysis as sex to reflect the source variable.
+
+We calculated counts and percentages within each demographic group
+and displayed housing tenure using interactive stacked bar charts.
+Within-group percentages allowed comparisons across groups with
+different sample sizes. Overall, 59.1% of participants lived in
+owned/being-bought homes, 38.6% in rented homes, and 2.4% in other
+arrangements; percentages may not sum to 100% because of rounding.
+
+The proportion living in owned/being-bought homes increased across
+age groups: 40.6% among participants ages 18–34, 54.9% among those
+ages 35–49, 66.6% among those ages 50–64, and 73.7% among those
+ages 65 and older. Renting showed the opposite pattern, from 56.3%
+in the youngest group to 23.7% in the oldest.
+
+Housing tenure also differed across racial and ethnic groups.
+The proportion living in owned/being-bought homes was 70.9% among
+non-Hispanic White participants, 65.7% among non-Hispanic Asian
+participants, 52.3% among Mexican American participants, 52.3%
+among Other/Multiracial participants, 47.2% among non-Hispanic
+Black participants, and 46.4% among Other Hispanic participants.
+
+Differences by sex were smaller: 59.7% of male participants and
+58.4% of female participants lived in owned/being-bought homes.
+Among participants with available marital-status information,
+the corresponding proportions were highest among married (70.9%)
+and widowed (67.7%) participants and lowest among participants
+living with a partner (35.4%). These comparisons were not adjusted
+for age, income, or other characteristics.
+
+To explore the overlap between age and race/ethnicity, we created
+an interactive faceted dot plot of the percentage living in
+owned/being-bought homes within each age and racial/ethnic group.
+Non-Hispanic White participants had higher percentages than
+non-Hispanic Black participants in all four age groups. For example,
+the percentages were 49.9% versus 24.8% at ages 18–34 and 82.4%
+versus 60.9% at ages 65 and older. Subgroup sample sizes ranged
+from 53 to 706 and were included in hover text to support interpretation.
+
+All demographic analyses were descriptive and unweighted. The
+age-stratified comparisons were exploratory, rather than a fully
+adjusted analysis or a test of statistical significance. The
+interactive figures are available on the
+[Demographics and Housing Tenure page](Page_1.html).
 
 ### Education, Occupation, Income, and Housing:
 
@@ -87,7 +156,26 @@ What were your findings? Are they what you expect? What insights into the data c
 
 All of our analyses are simply exploratory and unweighted in nature, so they aim to describe only the NHANES participants and not the entire US population. As such, our results are only to be looked at associations, not as causal effects. 
 
-**ADD TO THIS**
+### Demographics and Housing
+
+The demographic findings highlight substantial variation in housing
+tenure across age, race/ethnicity, and marital status, with comparatively
+small differences by sex. Racial and ethnic differences remained
+visible within broad age groups, indicating that the overall patterns
+cannot be understood through age composition alone. These findings
+support considering multiple demographic and socioeconomic
+characteristics together when examining housing tenure.
+
+Several limitations constrain interpretation. The cross-sectional
+design cannot distinguish aging from generational differences or
+establish why participants live in particular housing arrangements.
+The age-stratified comparisons do not account for income, education,
+geography, or differences in age within each category. Excluding
+participants with missing housing information could also affect the
+observed patterns. Finally, household tenure does not identify whether
+the participant personally owns the home or capture housing
+affordability, security, or quality. Future analyses could incorporate
+the NHANES survey design and examine these characteristics jointly.
 
 
 # References 
