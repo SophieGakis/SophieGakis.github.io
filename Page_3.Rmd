@@ -7,6 +7,8 @@ Housing instability is known to be generally associated with poor mental health 
 however; there are many factors that contribute to housing instability and insufficient living conditions. Financial hardship
 is a potential confounding factor in the association between housing conditions and poor mental health. (Mason et al., 2013)
 
+![](images/page3_image.webp)
+
 
 
 ```{r}
