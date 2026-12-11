@@ -11,7 +11,7 @@
 
 
 
-<title>Report: Housing Statuses by Selected Demographic, Employment, and Mental Health Variables: A 2017-2018 NHANES Exploratory Data Analysis</title>
+<title>Housing Statuses by Selected Demographic, Employment, and Mental Health Variables: A 2017-2018 NHANES Exploratory Data Analysis</title>
 
 <script src="site_libs/header-attrs-2.32/header-attrs.js"></script>
 <script src="site_libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
@@ -280,9 +280,9 @@ $(document).ready(function () {
 
 
 
-<h1 class="title toc-ignore">Report: Housing Statuses by Selected
-Demographic, Employment, and Mental Health Variables: A 2017-2018 NHANES
-Exploratory Data Analysis</h1>
+<h1 class="title toc-ignore">Housing Statuses by Selected Demographic,
+Employment, and Mental Health Variables: A 2017-2018 NHANES Exploratory
+Data Analysis</h1>
 
 </div>
 
@@ -294,29 +294,71 @@ Stephanie Chuquipul Calderon (sgc2153), and Sophie Gakis (sig2127)</p>
 <div id="an-overview-of-the-projects-goals-and-motivations"
 class="section level2">
 <h2>An overview of the projects goals and motivations</h2>
-<p>With a ever-evolving economic and social environment in the United
-States (US), it is of interest of many individuals, particularly young
-people in non-permanent housing situations, to understand the state of
-housing and thr individuals market in the US. It is of interest sine it
-is a core piece of stability for an individual or group of individuals,
-especially in regard to health, though having access to stable and
-adequate housing is not equal across the US. With renting becoming
-apparently more common and home ownership declining due to corporate
-property ownership and rising housing costs, it is important to quantify
-who is most effected by the barriers to ownership. Given this, this
-project is an exploratory data analysis of how housing status is related
-to various demographic, socioeconomic, employment, and mental health
-characteristics among adults in the US, using data from the 2017-2018
-National Health and Nutrition Examination Survey (NHANES).</p>
-</div>
-</div>
-<div id="related-work" class="section level1">
-<h1>Related work</h1>
-<div
-id="anything-that-inspired-you-such-as-a-paper-a-web-site-or-something-we-discussed-in-class"
-class="section level2">
-<h2>Anything that inspired you, such as a paper, a web site, or
-something we discussed in class</h2>
+<p>Housing is a well-recognized social determinant of health (Centers
+for Disease Control [CDC], n.d). Healthy People 2030 (Office of Disease
+Prevention and Health Promotion, n.d.) asserts that policies to make
+housing more affordable could improve health, as difficulties paying for
+housing is linked to poorer mental health and increased disease risk
+(Keene et al., 2015). Housing tenure, owner occupancy or tenancy
+(renting), may be of particular interest.</p>
+<p>Housing tenure is not evenly distributed across the population, with
+one study indicating the average renter age at approximately 15 years
+younger than the average homeowner age (Rahman &amp; Steeb, 2024).
+Additionally, The U.S. Census Bureau (2026) shows that home ownership is
+high among non-Hispanic White households, around 74 percent, while
+ownership among Black and Hispanic households falls below 50 percent.
+While comparisons of home ownership versus renting reflect connections
+to age, race and ethnicity, as well as income and employment, examining
+the how these characteristics overlap to impact housing tenure is an
+important step in order to study housing as an exposure in its own
+right.</p>
+<p>Questions and policies related to housing tenure and characteristics
+are pressing in an ever-changing economic environment, particularly for
+young adults. Overall, home ownership rates have declined and the
+average age of first-time homeowners has increased (Joint Center for
+Housing Studies [JCHS], 2025, National Association of Realtors, 2025).
+Renters are also facing rising costs, with more than half of renters
+spending 30 percent or more of income on housing and utilities (JCHS,
+2026, U.S. Government Accountability Office [GAO], 2026). Large
+investors are also contributing to a changing housing market landscape.
+In 2015, large institutional investors held upwards of 300,000 single
+family homes, and that has continued to rise, with certain metro areas
+more affected (GAO, 2024). As these contributing factors do not affect
+all groups equally, it is important to quantify which groups may face
+the greatest barriers to ownership.</p>
+<p>As a social determinant of health, housing tenure and associated
+factors appear to influence mental health, particularly depression.
+However, the literature is inconsistent in if home ownership improves
+mental health. Studies demonstrates that homeowners have better mental
+health or less risk for depression than renters (Ettman et al., 2021,
+Rahman &amp; Steeb, 2024), indicating home ownership may have positive
+effects on financial stress and sense of control over housing that
+support well-being, while housing insecurity may have negative effects
+on mental health in renters (Talmatzky et al., 2026). Other studies show
+that a change in tenure status (i.e. going from renting to buying) may
+have small benefits for mental health in older adults or may not change
+long-term psychological distress at all (Courtin et al., 2018, Popham et
+al., 2015), while aspects of home ownership, such as mortgage strain,
+may actually contribute to isolation and depression (Keene et al.,
+2015). Considering mental health within analyses of housing tenure and
+sociodemographics continues to be warranted. Additionally, changes in
+the relationship between housing tenure and mental health across time
+can aid in evaluating housing policy.</p>
+<p>As such, this project provides an exploratory analyses of home
+ownership or renting status and other household-related characteristics
+across demographic information, including age, race, education, income,
+and job information, among adults in the United States. It also examines
+depression symptoms across housing ownership or renting status and
+sociodemographic factors. It aims to identify groups that may be most
+affected by barriers to home ownership and lays groundwork for future
+research that can further housing tenure as an exposure of interest.</p>
+<p>Data used in this project was drawn from the 2017-2018 National
+Health and Nutrition Examination Survey (NHANES). This 2017-2018 dataset
+provided more robust housing-related information over more recent survey
+years, as well as a depression screener. The 2017-2017 data will provide
+a pre-pandemic baseline before other contributing factors impacted home
+ownership, such as a rise in borrowing costs and recent decline in young
+adult home ownership.</p>
 </div>
 </div>
 <div id="questions" class="section level1">
@@ -374,7 +416,7 @@ familiar with, and that we already knew was presented at the individual
 level. Thus, the data source for our project is the National Health and
 Nutrition Examination Survey (NHANES). We chose the 2017-2018 NHANES
 data set due to it containing many more detailed housing questions than
-some of the more recent data sets. This also allowed us to incorporate a
+the more recent data sets. This also allowed us to incorporate a
 health-related outcome.</p>
 <p>We began by looking through the overall data set and making note of
 specific subsections and variables that we thought would be of use for
@@ -461,6 +503,77 @@ US population. As such, our results are only to be looked at
 associations, not as causal effects.</p>
 <p><strong>ADD TO THIS</strong></p>
 </div>
+</div>
+<div id="references" class="section level1">
+<h1>References</h1>
+<p>Centers for Disease Control and Prevention. (n.d.). Social
+determinants of health. Retrieved December 10, 2026, from <a
+href="https://www.cdc.gov/socialdeterminants/"
+class="uri">https://www.cdc.gov/socialdeterminants/</a></p>
+<p>Office of Disease Prevention and Health Promotion. (n.d.). Housing
+and homes. Healthy People 2030. U.S. Department of Health and Human
+Services. Retrieved December 10, 2026, from <a
+href="https://odphp.health.gov/healthypeople/objectives-and-data/browse-objectives/housing-and-homes"
+class="uri">https://odphp.health.gov/healthypeople/objectives-and-data/browse-objectives/housing-and-homes</a></p>
+<p>Keene, D.E., Cowan, S.K., &amp; Castro Baker, A. (2015). “When You’re
+in a Crisis Like That, You Don’t Want People to Know”: Mortgage Strain,
+Stigma, and Mental Health. American Journal of Public Health, 205(5),
+1008-1012.</p>
+<p>Rahman, S., &amp; Steeb, D. R. (2024). Unlocking the door to mental
+wellness: Exploring the impact of homeownership on mental health issues.
+BMC Public Health, 24(1). <a
+href="https://doi.org/10.1186/s12889-024-20842-w"
+class="uri">https://doi.org/10.1186/s12889-024-20842-w</a></p>
+<p>U.S. Census Bureau. (2026). Housing vacancies and homeownership
+(CPS/HVS) [Data set]. <a
+href="https://www.census.gov/housing/hvs/index.html"
+class="uri">https://www.census.gov/housing/hvs/index.html</a></p>
+<p>Joint Center for Housing Studies of Harvard University. (2025). The
+state of the nation’s housing 2025. <a
+href="https://www.jchs.harvard.edu/sites/default/files/reports/files/Harvard_JCHS_The_State_of_the_Nations_Housing_2025.pdf"
+class="uri">https://www.jchs.harvard.edu/sites/default/files/reports/files/Harvard_JCHS_The_State_of_the_Nations_Housing_2025.pdf</a></p>
+<p>National Association of Realtors. (2025). 2025 profile of home buyers
+and sellers.</p>
+<p>Joint Center for Housing Studies of Harvard University. (2026). The
+state of the nation’s housing 2026. <a
+href="https://www.jchs.harvard.edu"
+class="uri">https://www.jchs.harvard.edu</a></p>
+<p>U.S. Government Accountability Office. (2026). Rental housing:
+Institutional investor ownership of single-family rental homes
+(GAO-26-108675). <a href="https://www.gao.gov/products/gao-26-108675"
+class="uri">https://www.gao.gov/products/gao-26-108675</a></p>
+<p>U.S. Government Accountability Office. (2024). Rental housing:
+Information on institutional investment in single-family homes
+(GAO-24-106643). <a href="https://www.gao.gov/products/gao-24-106643"
+class="uri">https://www.gao.gov/products/gao-24-106643</a></p>
+<p>Ettman, C. K., Cohen, G. H., Vivier, P. M., &amp; Galea, S. (2021).
+Savings, home ownership, and depression in low-income US adults. Social
+Psychiatry and Psychiatric Epidemiology, 56(7), 1211–1219. <a
+href="https://doi.org/10.1007/s00127-020-01973-y"
+class="uri">https://doi.org/10.1007/s00127-020-01973-y</a></p>
+<p>Talmatzky, M., Nohr, L., Knaevelsrud, C., &amp; Niemeyer, H. (2026).
+Exploring the association between housing insecurity and mental health
+among renters: A systematic review of quantitative primary and secondary
+studies. PLOS ONE, 21(1), Article e0294222. <a
+href="https://doi.org/10.1371/journal.pone.0294222"
+class="uri">https://doi.org/10.1371/journal.pone.0294222</a></p>
+<p>Courtin, E., Dowd, J. B., &amp; Avendano, M. (2018). The mental
+health benefits of acquiring a home in older age: A fixed-effects
+analysis of older US adults. American Journal of Epidemiology, 187(3),
+465–473. <a href="https://doi.org/10.1093/aje/kwx278"
+class="uri">https://doi.org/10.1093/aje/kwx278</a></p>
+<p>Popham, F., Williamson, L., &amp; Whitley, E. (2015). Is changing
+status through housing tenure associated with changes in mental health?
+Results from the British Household Panel Survey. Journal of Epidemiology
+and Community Health, 69(1), 6–11. <a
+href="https://doi.org/10.1136/jech-2014-203990"
+class="uri">https://doi.org/10.1136/jech-2014-203990</a></p>
+<p>Centers for Disease Control and Prevention (CDC). National Center for
+Health Statistics (NCHS). National Health and Nutrition Examination
+Survey Data. Hyattsville, MD: U.S. Department of Health and Human
+Services, Centers for Disease Control and Prevention, [2017-2018][<a
+href="https://wwwn.cdc.gov/nchs/nhanes/continuousnhanes/default.aspx?BeginYear=2017"
+class="uri">https://wwwn.cdc.gov/nchs/nhanes/continuousnhanes/default.aspx?BeginYear=2017</a>].</p>
 </div>
 
 

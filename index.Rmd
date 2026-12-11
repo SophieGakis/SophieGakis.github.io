@@ -9,7 +9,9 @@ output:
 
 <img src="images/house and keys photo.jpg" style="width:75%">
 
+
 # Project Overview
+
 
 Housing is a well-recognized social determinant of health (Centers for Disease Control [CDC], n.d). Healthy People 2030 (Office of Disease Prevention and Health Promotion, n.d.) asserts that policies to make housing more affordable could improve health, as difficulties paying for housing is linked to poorer mental health and increased disease risk (Keene et al., 2015). Housing tenure, owner occupancy or tenancy (renting), may be of particular interest. 
 
@@ -21,8 +23,11 @@ As a social determinant of health, housing tenure and associated factors appear 
 
 As such, this project provides an exploratory analyses of home ownership or renting status and other household-related characteristics across demographic information, including age, race, education, income, and job information, among adults in the United States. It also examines depression symptoms across housing ownership or renting status and sociodemographic factors. It aims to identify groups that may be most affected by barriers to home ownership and lays groundwork for future research that can further housing tensure as an exposure of interest. 
 
+
 # Data Source
+
 <img src="images/NHANES-Trademark.png" style="width:75%">
+
 
 This project uses data from the National Health and Nutrition Examination Survey (NHANES). NHANES is a national survey that assesses the health and nutrition of adults and children in the United States. 
 
@@ -36,6 +41,7 @@ Data used in this project was drawn from the NHANES 2017-2018 survey as this pro
 
 Additional information on the NHANES and its data can be found [here](https://www.cdc.gov/nchs/nhanes/index.html).
 
+
 # The Team 
 
 * Stephanie Chuquipul Calderon (sgc2153) 
@@ -43,9 +49,13 @@ Additional information on the NHANES and its data can be found [here](https://ww
 * Sophie Gakis (sig2127)
 * Cristin Holland (cmh2275)
 
+
 # Screencast
 
+
+
 # References 
+
 
 Centers for Disease Control and Prevention. (n.d.). Social determinants of health. Retrieved December 10, 2026, from https://www.cdc.gov/socialdeterminants/
 
