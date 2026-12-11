@@ -3,6 +3,7 @@ title: "Mental Health Outcomes and Housing"
 output: html_document
 ---
 
+## Prior Research
 Housing instability is known to be  associated with poor mental health and poor health outcomes in general,
 however; there are many factors that contribute to housing instability and insufficient living conditions. Research has focused on physical home properties and conditions, however, taking a broader approach to look for patterns in tenure and specific mental health outcomes possesses epidemiological value in an evolving housing market. Mental health outcomes are complex, and understanding socio-demographic determinants in recently collected data is critical. The combination of recent economic patterns and decreased home ownership in US populations is likely to have an impact on mental well being.  Financial hardship
 is also notably a potential confounding factor in the association between housing conditions and poor mental health. (Mason et al., 2013)
@@ -10,7 +11,7 @@ is also notably a potential confounding factor in the association between housin
 
 ![](images/page3_image.webp)
 
-### About NHANES PHQ9
+## About NHANES PHQ9
 
 Housing tenure associations with demographic variables, income, and poverty indices are available on this site, and this page shows a combination of those factors with an added element of mental health measures. Using NHANES 2017-2018 data, adults aged 18+ with available depression screening data.
 
@@ -18,10 +19,13 @@ PHQ9, or the Patient Health Questionnaire, is a standard validated method of scr
 
 A composite score is generate which assesses depression severity:
 
-![](images/phq9_chart.jpg)
+![](images/phq9_chart.jpeg)
 
+## Housing and Depression Score
 
-```{r}
+Unadjusted depression score is shown
+
+```{r echo= FALSE}
 #Import data sets for analysis
 nhanes_df_cleaned = readRDS("nhanes_df_cleaned.rds")
 nhanes_df_phq9 = readRDS("nhanes_df_phq9.rds")
