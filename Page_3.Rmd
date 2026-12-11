@@ -43,5 +43,40 @@ nhanes_df_phq9%>%
   labs(title = "Depression Score Distribution by Home Tenure")
 ```
  
+
+```{r, echo = FALSE, warning=FALSE, fig.align="center"}
+#Making montly family income factor for plot
+
+inc_labels <- c("$0-$399", "$400-$799", "$800-$1,249", "$1,250-$1,649",
+                "$1,650-$2,099", "$2,100-$2,899", "$2,900-$3,749",
+                "$3,750-$4,599", "$4,600-$5,399", "$5,400-$6,249",
+                "$6,250-$8,399", "$8,400+")
+
+nhanes_df_phq9 %>%
+  filter(monthly_family_income %in% 1:12) %>%
+  drop_na(depression_score) %>%
+  ggplot(aes(x = factor(monthly_family_income),
+             y = depression_score,
+             fill = factor(monthly_family_income))) +
+  geom_violin() +
+  scale_x_discrete(labels = inc_labels) +
+  scale_fill_discrete(labels = inc_labels, name = "Monthly family income") +
+  labs(title= "Depression Score Distribution by Monthly Family Income", x = "Monthly family income", y = "Depression score") +
+  theme(axis.text.x = element_text(angle = 45, hjust = 1))
+
+```
+
+
  
+```{r, echo = FALSE, warning=FALSE, message = FALSE, fig.align="center"}
+nhanes_df_phq9 %>%
+  drop_na(poverty_ratio, depression_score) %>%
+  ggplot(aes(x = poverty_ratio, y = depression_score)) +
+  geom_jitter(alpha = 0.15, width = 0, height = 0.3) +
+  geom_smooth() +
+  labs(title = "Depression Score by Poverty Ratio",
+       x = "Poverty ratio", y = "Depression score")
+```
+ 
+
 ### References
