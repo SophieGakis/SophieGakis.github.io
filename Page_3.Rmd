@@ -7,8 +7,18 @@ Housing instability is known to be  associated with poor mental health and poor 
 however; there are many factors that contribute to housing instability and insufficient living conditions. Research has focused on physical home properties and conditions, however, taking a broader approach to look for patterns in tenure and specific mental health outcomes possesses epidemiological value in an evolving housing market. Mental health outcomes are complex, and understanding socio-demographic determinants in recently collected data is critical. The combination of recent economic patterns and decreased home ownership in US populations is likely to have an impact on mental well being.  Financial hardship
 is also notably a potential confounding factor in the association between housing conditions and poor mental health. (Mason et al., 2013)
 
+
 ![](images/page3_image.webp)
-Housing tenure associations with demographic variables, income, and poverty indices are available on this site, and this page shows a combination of those factors with an added element of mental health measures. Using NHANES 2017-2018 data, adults aged 18+ with available 
+
+### About NHANES PHQ9
+
+Housing tenure associations with demographic variables, income, and poverty indices are available on this site, and this page shows a combination of those factors with an added element of mental health measures. Using NHANES 2017-2018 data, adults aged 18+ with available depression screening data.
+
+PHQ9, or the Patient Health Questionnaire, is a standard validated method of screening for depression in patients. Patients are asked nine questions tailored to identify depressive symptoms as well as a question to gauge the difficulty their symptoms pose in life. Responses are on a Likert scale from "Not at all" to "Nearly every day". 
+
+A composite score is generate which assesses depression severity:
+
+![](images/phq9_chart.jpg)
 
 
 ```{r}
