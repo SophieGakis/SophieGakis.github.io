@@ -3,6 +3,10 @@ title: "Mental Health Outcomes and Housing"
 output: html_document
 ---
 
+Housing instability is known to be generally associated with poor mental health and poor health outcomes in general,
+however; there are many factors that contribute to housing instability and insufficient living conditions. Financial hardship
+is a potential confounding factor in the association between housing conditions and poor mental health. (Mason et al., 2013)
+
 
 
 ```{r}
