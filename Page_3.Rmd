@@ -21,7 +21,7 @@ A composite score is generate which assesses depression severity:
 
 ![](images/phq9_chart.jpeg)
 
-## Housing, Income, Poverty, and Depression Score
+## Housing, Income, Poverty, and Depression Score 
 
 Overall depression score is shown against housing tenure, income, and poverty index seperately. 
 
@@ -78,5 +78,74 @@ nhanes_df_phq9 %>%
        x = "Poverty ratio", y = "Depression score")
 ```
  
+## Combined Associations
+
+```{r, echo = FALSE, warning=FALSE, message = FALSE, fig.align="center"}
+library(dplyr)
+library(tidyr)
+library(ggplot2)
+library(plotly)
+
+heat_df <- nhanes_df_phq9 %>%
+  drop_na(poverty_ratio, home_ownership, depression_score) %>%
+  mutate(pir_group = cut(poverty_ratio,
+                         breaks = c(0, 1, 2, 4, 5),
+                         labels = c("0-1", ">1-2", ">2-4", ">4-5"),
+                         include.lowest = TRUE)) %>%
+  group_by(pir_group, home_ownership) %>%
+  summarise(mean_phq9 = mean(depression_score),
+            n = n(),
+            .groups = "drop")
+
+p <- ggplot(heat_df, aes(x = pir_group, y = home_ownership, fill = mean_phq9)) +
+  geom_tile(aes(text = paste0("Mean PHQ-9: ", round(mean_phq9, 2),
+                              "<br>n = ", n))) +
+  geom_text(aes(label = round(mean_phq9, 1)), color = "white") +
+  scale_fill_viridis_c(name = "Mean\nPHQ-9") +
+  labs(title = "Depression Score by Poverty Ratio and Home Ownership",
+       x = "Income-to-poverty ratio", y = "Home ownership")
+
+ggplotly(p, tooltip = "text")
+```
+
+
+## Individual Depression Indicators and Housing
+
+
+```{r, echo = FALSE, warning=FALSE, message = FALSE, fig.align="center"}
+
+phq_vars <- c("little_interest", "feeling_depressed", "sleep_trouble",
+               "fatigue", "appetite_problems", "feeling_bad_self",
+               "trouble_concentrating", "psychomotor_change", "death_thoughts")
+
+var_labels <- c(little_interest = "Little interest",
+                 feeling_depressed = "Feeling depressed",
+                 sleep_trouble = "Sleep trouble",
+                 fatigue = "Fatigue",
+                 appetite_problems = "Appetite problems",
+                 feeling_bad_self = "Feeling bad about self",
+                 trouble_concentrating = "Trouble concentrating",
+                 psychomotor_change = "Psychomotor change",
+                 death_thoughts = "Thoughts of death")
+
+phq9_levels <- c("Not at all", "Several days",
+                 "More than half the days", "Nearly every day")
+
+long_df <- nhanes_df_phq9 %>%
+  drop_na(home_ownership) %>%
+  pivot_longer(cols = all_of(phq_vars),
+               names_to = "item", values_to = "response") %>%
+  filter(response %in% phq9_levels) %>%
+  mutate(response = factor(response, levels = phq9_levels),
+         item = factor(item, levels = rev(phq_vars), labels = rev(var_labels)))
+
+ggplot(long_df, aes(y = item, fill = response)) +
+  geom_bar(position = "fill") +
+  facet_wrap(~ home_ownership) +
+  scale_fill_viridis_d(name = "Response", direction = -1) +
+  labs(title = "PHQ-9 Item Responses by Housing Category",
+       x = "Proportion", y = NULL)
+```
+
 
 ### References
