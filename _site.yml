@@ -12,9 +12,9 @@ navbar:
     - text: "Mental Health"
       href: Page_3.html
     - icon: fa-envelope fa-lg
-      href: mailto:<kad2243@columbia.edy>
+      href: mailto:<kad2243@columbia.edu>
     - icon: fa-github fa-lg
-      href: http://github.com/SophieGakis/
+      href: https://github.com/SophieGakis/SophieGakis.github.io
 output:
   html_document:
     theme: journal
