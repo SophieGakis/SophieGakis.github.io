@@ -3,8 +3,6 @@ output_dir: "."
 navbar:
   title: "Home"
   right:
-    - text: "Report"
-      href: Report.html
     - text: "Demographics"
       href: Page_1.html
     - text: "Education, Occupation, and Income"
