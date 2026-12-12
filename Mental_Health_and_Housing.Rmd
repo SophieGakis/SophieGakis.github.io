@@ -82,6 +82,20 @@ nhanes_df_phq9 %>%
        x = "Poverty ratio", y = "Depression score")
 ```
  
+ Depression scores and poverty index display a similar pattern to monthly household income. With increasing poverty index, which captures the ratio of income to poverty levels, as expected, depression scores decrease gradually. Income and poverty index should be accounted for in modeling depression scores against housing tenure. 
+ 
+  
+```{r, echo = FALSE, warning=FALSE, message = FALSE, fig.align="center"}
+nhanes_df_phq9 %>%
+  drop_na(poverty_ratio, home_ownership) %>%
+  ggplot(aes(x = home_ownership, y = poverty_ratio)) +
+  geom_boxplot()+
+  labs(title = "Poverty Index Ratio by Housing Tenure",
+       x = "Housing Tenure", y = "Poverty Ratio Index")
+```
+
+Poverty index ratio also appears to be associated with housing tenure, with median poverty ratio index being highest among those who own or are buying their home. Rented and Other housing tenures appear to have approximately equal median poverty ratio indexes. 
+ 
 ## Combined Associations
 
 ```{r, echo = FALSE, warning=FALSE, message = FALSE, fig.align="center"}
