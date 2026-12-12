@@ -56,6 +56,14 @@ a strong age pattern in housing tenure.
 
 ### Mental Health and Housing: 
 
+*In NHANES, what is the distribution of depression scores(PHQ9) in different housing tenure groups?
+*How does depression score change with category of monthly household income?
+*What is the relationship between income ratio to poverty and depression score?
+*How is income related to housing tenure?
+*How to income and housing tenure jointly impact depression score?
+*After accounting for income, is there an independent relationship between housing and depression score?
+*Are there components of depression score which vary between housing tenure?
+
 # Data
 
 ## Sources and Cleaning
@@ -68,7 +76,7 @@ Once we had chosen our variables and subsets of data, we were able to use the "n
 
 Next came the data cleaning and tidying process. This began by left joining the 5 subsets into one larger set by the participant identifier variable (SEQN). We then selected our previously picked out variables of interest from this merged set, and then renamed them so they were more straight forward for us to continue using in analyses. We then rounded numeric variables to whole numbers and converted the appropriate "refused" and "don't know" variable values into "NA". Finally, we made sure that all numeric variables were properly coded as numeric, and that all factor variables were properly labeled and ordered as such. 
 
-**TALK ABOUT THE DEPRESSION VARIABLE CREATION/CLEANING PROCESS HERE**
+Depression screening data from NHANES was used in conjunction with the standardized PHQ9 scoring to create a score and a category of depression. The 9 variables representative of the PHQ9 survey questions and their responses were tallied to create the overall participant depression score. Using the PHQ9 guidance, depression categories of clinical significance were created for each participant. 
 
 # Exploratory analysis
 
@@ -147,6 +155,11 @@ Because these three exposure variables are also related, we also examined them t
 
 ### Mental Health and Housing: 
 
+The independent associations between monthly family income, income ratio to poverty, and housing tenure to depression score were explored. Plots of participant depression score distributions were created for each of the independent variables to describe distributions. Monthly family income, income ratio to poverty, and housing tenure all appeared to have impact on the distribution of depression scores present. 
+
+Following univariate visualization, the joint associations between income level to poverty ratio and housing were displayed, demonstrating that the highest mean levels of depression scores were present in those renting and in the "Other" housing tenure categories as well as in lower income to poverty ratio categories. The relationships present are consistent with the univariate relationships. 
+
+Depression scores were modeled with a quassi-poisson glm using housing tenure category as the primary predictor and age, gender, pace& ethnicity, and income to poverty ratio as covariates. Housing tenure of owning/being bought had overall lower predicted depression scores as expected. This model served as an exploratory analysis, as the full extent of potential confounders in the data is not yet known, and additional detail is needed to appropriately describe the "Other" category collected for housing tenure. "Other" may encompass a wide range of housing situations, which is reflected in the resulting broad range of predicted depression scores during modeling.  
 
 # Discussion
 
