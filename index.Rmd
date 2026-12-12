@@ -52,10 +52,14 @@ Additional information on the NHANES and its data can be found [here](https://ww
 
 # Screencast
 
-<iframe width="789" height="424" src="https://www.youtube.com/embed/U7P_IplSs6k" 
+<iframe width="789" height="424" 
+src="https://www.youtube.com/embed/U7P_IplSs6k" 
 title="P8105 Final Project Housing Tenure Stats Screencast" 
-frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
-referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+frameborder="0" 
+allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+referrerpolicy="strict-origin-when-cross-origin" 
+allowfullscreen>
+</iframe>
 
 # References 
 
