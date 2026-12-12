@@ -23,7 +23,7 @@ A composite score is generate which assesses depression severity:
 
 ## Housing, Income, Poverty, and Depression Score 
 
-Overall depression score is shown against housing tenure, income, and poverty index seperately. 
+Overall depression score is shown against housing tenure, income, and poverty index separately. Monthly family income and poverty index are factors which represent socioeconomic status, and serve as an important potential confounder for housing status and mental health outcomes. The below figures demonstrate the association between housing tenure and depression score alone and unajusted as well as the relationship between income and poverty index with depression score. 
 
 ```{r echo= FALSE, message= FALSE}
 #Library imports
@@ -34,6 +34,7 @@ nhanes_df_cleaned = readRDS("nhanes_df_cleaned.rds")
 nhanes_df_phq9 = readRDS("nhanes_df_phq9.rds")
 ``` 
  
+
 ```{r, echo = FALSE, warning=FALSE, fig.align="center"}
 nhanes_df_phq9%>%
   filter(!is.na(home_ownership)) %>%
