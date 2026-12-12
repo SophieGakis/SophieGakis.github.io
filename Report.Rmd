@@ -1,6 +1,13 @@
 ---
 title: "Housing Statuses by Selected Demographic, Employment, and Mental Health Variables: A 2017-2018 NHANES Exploratory Data Analysis"
-output: html_document 
+output: 
+  html_document:
+    theme: journal
+    toc: true
+    toc_float:
+      collapsed: true
+      smooth_scroll: true
+    toc_depth: 2
 ---
 
 Group members: Katherine Dunn (kad2243), Cristin Holland (cmh2275), Stephanie Chuquipul Calderon (sgc2153), and Sophie Gakis (sig2127)
