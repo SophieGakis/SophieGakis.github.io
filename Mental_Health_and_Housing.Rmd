@@ -28,7 +28,7 @@ A composite score is generate which assesses depression severity:
 
 ![](images/phq9_chart.jpeg)
 
-## Housing, Income, Poverty, and Depression Score 
+## Housing, Income, Depression 
 
 Overall depression score is shown against housing tenure, income, and poverty index separately. Monthly family income and poverty index are factors which represent socioeconomic status, and serve as an important potential confounder for housing status and mental health outcomes. The below figures demonstrate the association between housing tenure and depression score alone and unajusted as well as the relationship between income and poverty index with depression score. 
 
@@ -135,7 +135,7 @@ ggplotly(p, tooltip = "text")
 
 Plotting both poverty ratio and home ownership status against mean depression scores, the highest depression scores are consistently among individuals in lower income to poverty ratio groups and those not in the "Owned/being bought" tenure category. This association is consistent with the uni-variate distributions previously shown. 
 
-## Individual Depression Indicators and Housing
+## Depression Indicators
 
 
 ```{r, echo = FALSE, warning=FALSE, message = FALSE, fig.align="center"}
