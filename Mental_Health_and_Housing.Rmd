@@ -126,6 +126,7 @@ p <- ggplot(heat_df, aes(x = pir_group, y = home_ownership, fill = mean_phq9)) +
 ggplotly(p, tooltip = "text")
 ```
 
+Plotting both poverty ratio and home ownership status against mean depression scores, the highest depression scores are consistently among individuals in lower income to poverty ratio groups and those not in the "Owned/being bought" tenure category. This association is consistent with the uni-variate distributions previously shown. 
 
 ## Individual Depression Indicators and Housing
 
@@ -164,6 +165,7 @@ ggplot(long_df, aes(y = item, fill = response)) +
   labs(title = "PHQ-9 Item Responses by Housing Category",
        x = "Proportion", y = NULL)
 ```
+To further examine the relationship between home tenure and depression score, the individual components of the PHQ9 were compared between housing tenure categories. Fatigue and sleep trouble seem to be the largest contributors to higher depression scores across all categories of housing tenure. There do not appear to be stark differences in the reported components distributions of depression scoring between housing tenure status, with rented and other having higher overall scores in each category. 
 
 ## Modeling Depression Scores
 
@@ -177,10 +179,13 @@ glm1 <- glm(depression_score ~ home_ownership + gender + age +
               race_eth + poverty_ratio,
             family = quasipoisson, data = nhanes_df_phq9)
 
-tidy(glm1, conf.int = TRUE, exponentiate = TRUE)
-
 plot(ggpredict(glm1, terms = "home_ownership"))
 ```
 
+Using quasi-poisson glm with home tenure as the main predictor and gender, age, race & ethnicity, as well as ratio of income to poverty as covariates, the predicted depression scores of Owned/being bought are drastically lower than the other two housing tenure categories. Other appears to have the widest spread of predicted values, as expected since it is a broad category which can capture many housing situations. Rented has higher predicted depression scores than owned/being bought, but has some considerable overlap. 
+
+Housing tenure appear to have a relationship to depression independently of income level. The status of home tenure may contribute to an overall sense of stability an accomplishment which can be critical to mental well being. With decreased home ownership in the united states over time, it is important to consider the impacts this trend will have on the mental health of future cohorts. 
 
 ### References
+
+Mason, K. E., Baker, E., Blakely, T., & Bentley, R. J. (2013). Housing affordability and mental health: Does the relationship differ for renters and home purchasers? Social Science & Medicine, 94, 91–97. https://doi.org/10.1016/j.socscimed.2013.06.023
