@@ -1,6 +1,13 @@
 ---
 title: "Mental Health Outcomes and Housing"
-output: html_document
+output:
+  html_document:
+    theme: journal
+    toc: true
+    toc_float:
+      collapsed: true
+      smooth_scroll: true
+    toc_depth: 2
 ---
 
 ## Prior Research
