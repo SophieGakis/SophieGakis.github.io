@@ -56,13 +56,13 @@ a strong age pattern in housing tenure.
 
 ### Mental Health and Housing: 
 
-*In NHANES, what is the distribution of depression scores(PHQ9) in different housing tenure groups?
-*How does depression score change with category of monthly household income?
-*What is the relationship between income ratio to poverty and depression score?
-*How is income related to housing tenure?
-*How to income and housing tenure jointly impact depression score?
-*After accounting for income, is there an independent relationship between housing and depression score?
-*Are there components of depression score which vary between housing tenure?
+* In NHANES, what is the distribution of depression scores(PHQ9) in different housing tenure groups?
+* How does depression score change with category of monthly household income?
+* What is the relationship between income ratio to poverty and depression score?
+* How is income related to housing tenure?
+* How to income and housing tenure jointly impact depression score?
+* After accounting for income, is there an independent relationship between housing and depression score?
+* Are there components of depression score which vary between housing tenure?
 
 # Data
 
