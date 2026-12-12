@@ -291,6 +291,8 @@ table(nhanes_df_phq9$depression_cat)
     ##                43
 
 ``` r
+saveRDS(nhanes_df_phq9, "nhanes_df_phq9.rds")
+
 #Doing exploratory analysis of housing variables and depression
 
 #Depression score plot = seriously right skewed consider transformation
@@ -299,11 +301,9 @@ nhanes_df_phq9 %>%
   geom_histogram()
 ```
 
-    ## `stat_bin()` using `bins = 30`.
-    ## Pick better value `binwidth`.
+    ## `stat_bin()` using `bins = 30`. Pick better value `binwidth`.
 
-    ## Warning: Removed 4186 rows containing
-    ## non-finite outside the scale range
+    ## Warning: Removed 4186 rows containing non-finite outside the scale range
     ## (`stat_bin()`).
 
 ![](data_clean_files/figure-gfm/unnamed-chunk-1-1.png)<!-- -->
@@ -314,8 +314,7 @@ nhanes_df_phq9 %>%
   geom_boxplot()
 ```
 
-    ## Warning: Removed 4186 rows containing
-    ## non-finite outside the scale range
+    ## Warning: Removed 4186 rows containing non-finite outside the scale range
     ## (`stat_boxplot()`).
 
 ![](data_clean_files/figure-gfm/unnamed-chunk-1-2.png)<!-- -->

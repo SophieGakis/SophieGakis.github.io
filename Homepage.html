@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+
+
+
+<title>Exploring Housing Ownership Status Across Sociodemographics and Depression Symptomology</title>
+
+<script src="site_libs/header-attrs-2.32/header-attrs.js"></script>
+<script src="site_libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link href="site_libs/bootstrap-3.3.5/css/journal.min.css" rel="stylesheet" />
+<script src="site_libs/bootstrap-3.3.5/js/bootstrap.min.js"></script>
+<script src="site_libs/bootstrap-3.3.5/shim/html5shiv.min.js"></script>
+<script src="site_libs/bootstrap-3.3.5/shim/respond.min.js"></script>
+<style>h1 {font-size: 34px;}
+       h1.title {font-size: 38px;}
+       h2 {font-size: 30px;}
+       h3 {font-size: 24px;}
+       h4 {font-size: 18px;}
+       h5 {font-size: 16px;}
+       h6 {font-size: 12px;}
+       code {color: inherit; background-color: rgba(0, 0, 0, 0.04);}
+       pre:not([class]) { background-color: white }</style>
+<script src="site_libs/jqueryui-1.13.2/jquery-ui.min.js"></script>
+<link href="site_libs/tocify-1.9.1/jquery.tocify.css" rel="stylesheet" />
+<script src="site_libs/tocify-1.9.1/jquery.tocify.js"></script>
+<script src="site_libs/navigation-1.1/tabsets.js"></script>
+<link href="site_libs/highlightjs-9.12.0/default.css" rel="stylesheet" />
+<script src="site_libs/highlightjs-9.12.0/highlight.js"></script>
+<link href="site_libs/font-awesome-6.5.2/css/all.min.css" rel="stylesheet" />
+<link href="site_libs/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet" />
+
+<style type="text/css">
+  code{white-space: pre-wrap;}
+  span.smallcaps{font-variant: small-caps;}
+  span.underline{text-decoration: underline;}
+  div.column{display: inline-block; vertical-align: top; width: 50%;}
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+  ul.task-list{list-style: none;}
+    </style>
+
+<style type="text/css">code{white-space: pre;}</style>
+<script type="text/javascript">
+if (window.hljs) {
+  hljs.configure({languages: []});
+  hljs.initHighlightingOnLoad();
+  if (document.readyState && document.readyState === "complete") {
+    window.setTimeout(function() { hljs.initHighlighting(); }, 0);
+  }
+}
+</script>
+
+
+
+
+
+
+
+
+
+<style type = "text/css">
+.main-container {
+  max-width: 940px;
+  margin-left: auto;
+  margin-right: auto;
+}
+img {
+  max-width:100%;
+}
+.tabbed-pane {
+  padding-top: 12px;
+}
+.html-widget {
+  margin-bottom: 20px;
+}
+button.code-folding-btn:focus {
+  outline: none;
+}
+summary {
+  display: list-item;
+}
+details > summary > p:only-child {
+  display: inline;
+}
+pre code {
+  padding: 0;
+}
+</style>
+
+
+<style type="text/css">
+.dropdown-submenu {
+  position: relative;
+}
+.dropdown-submenu>.dropdown-menu {
+  top: 0;
+  left: 100%;
+  margin-top: -6px;
+  margin-left: -1px;
+  border-radius: 0 6px 6px 6px;
+}
+.dropdown-submenu:hover>.dropdown-menu {
+  display: block;
+}
+.dropdown-submenu>a:after {
+  display: block;
+  content: " ";
+  float: right;
+  width: 0;
+  height: 0;
+  border-color: transparent;
+  border-style: solid;
+  border-width: 5px 0 5px 5px;
+  border-left-color: #cccccc;
+  margin-top: 5px;
+  margin-right: -10px;
+}
+.dropdown-submenu:hover>a:after {
+  border-left-color: #adb5bd;
+}
+.dropdown-submenu.pull-left {
+  float: none;
+}
+.dropdown-submenu.pull-left>.dropdown-menu {
+  left: -100%;
+  margin-left: 10px;
+  border-radius: 6px 0 6px 6px;
+}
+</style>
+
+<script type="text/javascript">
+// manage active state of menu based on current page
+$(document).ready(function () {
+  // active menu anchor
+  href = window.location.pathname
+  href = href.substr(href.lastIndexOf('/') + 1)
+  if (href === "")
+    href = "index.html";
+  var menuAnchor = $('a[href="' + href + '"]');
+
+  // mark the anchor link active (and if it's in a dropdown, also mark that active)
+  var dropdown = menuAnchor.closest('li.dropdown');
+  if (window.bootstrap) { // Bootstrap 4+
+    menuAnchor.addClass('active');
+    dropdown.find('> .dropdown-toggle').addClass('active');
+  } else { // Bootstrap 3
+    menuAnchor.parent().addClass('active');
+    dropdown.addClass('active');
+  }
+
+  // Navbar adjustments
+  var navHeight = $(".navbar").first().height() + 15;
+  var style = document.createElement('style');
+  var pt = "padding-top: " + navHeight + "px; ";
+  var mt = "margin-top: -" + navHeight + "px; ";
+  var css = "";
+  // offset scroll position for anchor links (for fixed navbar)
+  for (var i = 1; i <= 6; i++) {
+    css += ".section h" + i + "{ " + pt + mt + "}\n";
+  }
+  style.innerHTML = "body {" + pt + "padding-bottom: 40px; }\n" + css;
+  document.head.appendChild(style);
+});
+</script>
+
+<!-- tabsets -->
+
+<style type="text/css">
+.tabset-dropdown > .nav-tabs {
+  display: inline-table;
+  max-height: 500px;
+  min-height: 44px;
+  overflow-y: auto;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+
+.tabset-dropdown > .nav-tabs > li.active:before, .tabset-dropdown > .nav-tabs.nav-tabs-open:before {
+  content: "\e259";
+  font-family: 'Glyphicons Halflings';
+  display: inline-block;
+  padding: 10px;
+  border-right: 1px solid #ddd;
+}
+
+.tabset-dropdown > .nav-tabs.nav-tabs-open > li.active:before {
+  content: "\e258";
+  font-family: 'Glyphicons Halflings';
+  border: none;
+}
+
+.tabset-dropdown > .nav-tabs > li.active {
+  display: block;
+}
+
+.tabset-dropdown > .nav-tabs > li > a,
+.tabset-dropdown > .nav-tabs > li > a:focus,
+.tabset-dropdown > .nav-tabs > li > a:hover {
+  border: none;
+  display: inline-block;
+  border-radius: 4px;
+  background-color: transparent;
+}
+
+.tabset-dropdown > .nav-tabs.nav-tabs-open > li {
+  display: block;
+  float: none;
+}
+
+.tabset-dropdown > .nav-tabs > li {
+  display: none;
+}
+</style>
+
+<!-- code folding -->
+
+
+
+<style type="text/css">
+
+#TOC {
+  margin: 25px 0px 20px 0px;
+}
+@media (max-width: 768px) {
+#TOC {
+  position: relative;
+  width: 100%;
+}
+}
+
+@media print {
+.toc-content {
+  /* see https://github.com/w3c/csswg-drafts/issues/4434 */
+  float: right;
+}
+}
+
+.toc-content {
+  padding-left: 30px;
+  padding-right: 40px;
+}
+
+div.main-container {
+  max-width: 1200px;
+}
+
+div.tocify {
+  width: 20%;
+  max-width: 260px;
+  max-height: 85%;
+}
+
+@media (min-width: 768px) and (max-width: 991px) {
+  div.tocify {
+    width: 25%;
+  }
+}
+
+@media (max-width: 767px) {
+  div.tocify {
+    width: 100%;
+    max-width: none;
+  }
+}
+
+.tocify ul, .tocify li {
+  line-height: 20px;
+}
+
+.tocify-subheader .tocify-item {
+  font-size: 0.90em;
+}
+
+.tocify .list-group-item {
+  border-radius: 0px;
+}
+
+
+</style>
+
+
+
+</head>
+
+<body>
+
+
+<div class="container-fluid main-container">
+
+
+<!-- setup 3col/9col grid for toc_float and main content  -->
+<div class="row">
+<div class="col-xs-12 col-sm-4 col-md-3">
+<div id="TOC" class="tocify">
+</div>
+</div>
+
+<div class="toc-content col-xs-12 col-sm-8 col-md-9">
+
+
+
+
+<div class="navbar navbar-default  navbar-fixed-top" role="navigation">
+  <div class="container">
+    <div class="navbar-header">
+      <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-bs-toggle="collapse" data-target="#navbar" data-bs-target="#navbar">
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+      </button>
+      <a class="navbar-brand" href="index.html">Home</a>
+    </div>
+    <div id="navbar" class="navbar-collapse collapse">
+      <ul class="nav navbar-nav">
+        
+      </ul>
+      <ul class="nav navbar-nav navbar-right">
+        <li>
+  <a href="Page_1.html">Demographics</a>
+</li>
+<li>
+  <a href="Page_2.html">Education, Occupation, and Income</a>
+</li>
+<li>
+  <a href="Page_3.html">Mental Health</a>
+</li>
+<li>
+  <a href="Report.html">Report</a>
+</li>
+<li>
+  <a href="mailto:&lt;kad2243@columbia.edu&gt;">
+    <span class="fa fa-envelope fa-lg"></span>
+     
+  </a>
+</li>
+<li>
+  <a href="https://github.com/SophieGakis/SophieGakis.github.io">
+    <span class="fa fa-github fa-lg"></span>
+     
+  </a>
+</li>
+      </ul>
+    </div><!--/.nav-collapse -->
+  </div><!--/.container -->
+</div><!--/.navbar -->
+
+<div id="header">
+
+
+
+<h1 class="title toc-ignore">Exploring Housing Ownership Status Across
+Sociodemographics and Depression Symptomology</h1>
+
+</div>
+
+
+<p><img src="images/house%20and%20keys%20photo.jpg" style="width:75%"></p>
+<div id="project-overview" class="section level1">
+<h1>Project Overview</h1>
+<p>Housing is a well-recognized social determinant of health (Centers
+for Disease Control [CDC], n.d). Healthy People 2030 (Office of Disease
+Prevention and Health Promotion, n.d.) asserts that policies to make
+housing more affordable could improve health, as difficulties paying for
+housing is linked to poorer mental health and increased disease risk
+(Keene et al., 2015). Housing tenure, owner occupancy or tenancy
+(renting), may be of particular interest.</p>
+<p>Housing tenure is not evenly distributed across the population, with
+one study indicating the average renter age at approximately 15 years
+younger than the average homeowner age (Rahman &amp; Steeb, 2024).
+Additionally, The U.S. Census Bureau (2026) shows that home ownership is
+high among non-Hispanic White households, around 74 percent, while
+ownership among Black and Hispanic households falls below 50 percent.
+While comparisons of home ownership versus renting reflect connections
+to age, race and ethnicity, as well as income and employment, examining
+the how these characteristics overlap to impact housing tenure is an
+important step in order to study housing as an exposure in its own
+right.</p>
+<p>Questions and policies related to housing tenure and characteristics
+are pressing in an ever-changing economic environment, particularly for
+young adults. Overall, home ownership rates have declined and the
+average age of first-time homeowners has increased (Joint Center for
+Housing Studies [JCHS], 2025, National Association of Realtors, 2025).
+Renters are also facing rising costs, with more than half of renters
+spending 30 percent or more of income on housing and utilities (JCHS,
+2026, U.S. Government Accountability Office [GAO], 2026). Large
+investors are also contributing to a changing housing market landscape.
+In 2015, large institutional investors held upwards of 300,000 single
+family homes, and that has continued to rise, with certain metro areas
+more affected (GAO, 2024). As these contributing factors do not affect
+all groups equally, it is important to quantify which groups may face
+the greatest barriers to ownership.</p>
+<p>As a social determinant of health, housing tenure and associated
+factors appear to influence mental health, particularly depression.
+However, the literature is inconsistent in if home ownership improves
+mental health. Studies demonstrates that homeowners have better mental
+health or less risk for depression than renters (Ettman et al., 2021,
+Rahman &amp; Steeb, 2024), indicating home ownership may have positive
+effects on financial stress and sense of control over housing that
+support well-being, while housing insecurity may have negative effects
+on mental health in renters (Talmatzky et al., 2026). Other studies show
+that a change in tenure status (i.e. going from renting to buying) may
+have small benefits for mental health in older adults or may not change
+long-term psychological distress at all (Courtin et al., 2018, Popham et
+al., 2015), while aspects of home ownership, such as mortgage strain,
+may actually contribute to isolation and depression (Keene et al.,
+2015). Considering mental health within analyses of housing tenure and
+sociodemographics continues to be warranted. Additionally, changes in
+the relationship between housing tenure and mental health across time
+can aid in evaluating housing policy.</p>
+<p>As such, this project provides an exploratory analyses of home
+ownership or renting status and other household-related characteristics
+across demographic information, including age, race, education, income,
+and job information, among adults in the United States. It also examines
+depression symptoms across housing ownership or renting status and
+sociodemographic factors. It aims to identify groups that may be most
+affected by barriers to home ownership and lays groundwork for future
+research that can further housing tensure as an exposure of
+interest.</p>
+</div>
+<div id="data-source" class="section level1">
+<h1>Data Source</h1>
+<p><img src="images/NHANES-Trademark.png" style="width:75%"></p>
+<p>This project uses data from the National Health and Nutrition
+Examination Survey (NHANES). NHANES is a national survey that assesses
+the health and nutrition of adults and children in the United
+States.</p>
+<p>The program began as a series od surveys focused on different
+population groups and health topics in the early 1960s. NHANES has been
+conducted continuously since 1999 through the CDC’s National Center for
+Health Statistics (NCHS).The NHANES can focus on various health
+measurements to meet changing needs for information.</p>
+<p>About 5,000 adults and children across the United States are surveyed
+each year. Participants are invited to participate through a random,
+scientific selection process. This ensures the yearly sample accurately
+represents the health and nutrition of the population across the United
+States. NHANES includes interviews about health, diet, and personal,
+social, and economic characteristics. Additional data collected may
+include dental exams and health and body measurements, as well as
+laboratory tests.</p>
+<p>Data from NHANES are publicly available for download and analyses.
+Identifiable information is removed in publicly available data to
+maintain participants’ confidentiality.</p>
+<p>Data used in this project was drawn from the NHANES 2017-2018 survey
+as this provided more robust housing-related information, as well as a
+depression screener. The 2017-2017 data will provide a pre-pandemic
+baseline before other contributing factors impacted home ownership, such
+as a rise in borrowing costs and recent decline in young adult home
+ownership.</p>
+<p>Additional information on the NHANES and its data can be found <a
+href="https://www.cdc.gov/nchs/nhanes/index.html">here</a>.</p>
+</div>
+<div id="the-team" class="section level1">
+<h1>The Team</h1>
+<ul>
+<li>Stephanie Chuquipul Calderon (sgc2153)</li>
+<li>Katering Dunn (kad2243)</li>
+<li>Sophie Gakis (sig2127)</li>
+<li>Cristin Holland (cmh2275)</li>
+</ul>
+</div>
+<div id="screencast" class="section level1">
+<h1>Screencast</h1>
+</div>
+<div id="references" class="section level1">
+<h1>References</h1>
+<p>Centers for Disease Control and Prevention. (n.d.). Social
+determinants of health. Retrieved December 10, 2026, from <a
+href="https://www.cdc.gov/socialdeterminants/"
+class="uri">https://www.cdc.gov/socialdeterminants/</a></p>
+<p>Office of Disease Prevention and Health Promotion. (n.d.). Housing
+and homes. Healthy People 2030. U.S. Department of Health and Human
+Services. Retrieved December 10, 2026, from <a
+href="https://odphp.health.gov/healthypeople/objectives-and-data/browse-objectives/housing-and-homes"
+class="uri">https://odphp.health.gov/healthypeople/objectives-and-data/browse-objectives/housing-and-homes</a></p>
+<p>Keene, D.E., Cowan, S.K., &amp; Castro Baker, A. (2015). “When You’re
+in a Crisis Like That, You Don’t Want People to Know”: Mortgage Strain,
+Stigma, and Mental Health. American Journal of Public Health, 205(5),
+1008-1012.</p>
+<p>Rahman, S., &amp; Steeb, D. R. (2024). Unlocking the door to mental
+wellness: Exploring the impact of homeownership on mental health issues.
+BMC Public Health, 24(1). <a
+href="https://doi.org/10.1186/s12889-024-20842-w"
+class="uri">https://doi.org/10.1186/s12889-024-20842-w</a></p>
+<p>U.S. Census Bureau. (2026). Housing vacancies and homeownership
+(CPS/HVS) [Data set]. <a
+href="https://www.census.gov/housing/hvs/index.html"
+class="uri">https://www.census.gov/housing/hvs/index.html</a></p>
+<p>Joint Center for Housing Studies of Harvard University. (2025). The
+state of the nation’s housing 2025. <a
+href="https://www.jchs.harvard.edu/sites/default/files/reports/files/Harvard_JCHS_The_State_of_the_Nations_Housing_2025.pdf"
+class="uri">https://www.jchs.harvard.edu/sites/default/files/reports/files/Harvard_JCHS_The_State_of_the_Nations_Housing_2025.pdf</a></p>
+<p>National Association of Realtors. (2025). 2025 profile of home buyers
+and sellers.</p>
+<p>Joint Center for Housing Studies of Harvard University. (2026). The
+state of the nation’s housing 2026. <a
+href="https://www.jchs.harvard.edu"
+class="uri">https://www.jchs.harvard.edu</a></p>
+<p>U.S. Government Accountability Office. (2026). Rental housing:
+Institutional investor ownership of single-family rental homes
+(GAO-26-108675). <a href="https://www.gao.gov/products/gao-26-108675"
+class="uri">https://www.gao.gov/products/gao-26-108675</a></p>
+<p>U.S. Government Accountability Office. (2024). Rental housing:
+Information on institutional investment in single-family homes
+(GAO-24-106643). <a href="https://www.gao.gov/products/gao-24-106643"
+class="uri">https://www.gao.gov/products/gao-24-106643</a></p>
+<p>Ettman, C. K., Cohen, G. H., Vivier, P. M., &amp; Galea, S. (2021).
+Savings, home ownership, and depression in low-income US adults. Social
+Psychiatry and Psychiatric Epidemiology, 56(7), 1211–1219. <a
+href="https://doi.org/10.1007/s00127-020-01973-y"
+class="uri">https://doi.org/10.1007/s00127-020-01973-y</a></p>
+<p>Talmatzky, M., Nohr, L., Knaevelsrud, C., &amp; Niemeyer, H. (2026).
+Exploring the association between housing insecurity and mental health
+among renters: A systematic review of quantitative primary and secondary
+studies. PLOS ONE, 21(1), Article e0294222. <a
+href="https://doi.org/10.1371/journal.pone.0294222"
+class="uri">https://doi.org/10.1371/journal.pone.0294222</a></p>
+<p>Courtin, E., Dowd, J. B., &amp; Avendano, M. (2018). The mental
+health benefits of acquiring a home in older age: A fixed-effects
+analysis of older US adults. American Journal of Epidemiology, 187(3),
+465–473. <a href="https://doi.org/10.1093/aje/kwx278"
+class="uri">https://doi.org/10.1093/aje/kwx278</a></p>
+<p>Popham, F., Williamson, L., &amp; Whitley, E. (2015). Is changing
+status through housing tenure associated with changes in mental health?
+Results from the British Household Panel Survey. Journal of Epidemiology
+and Community Health, 69(1), 6–11. <a
+href="https://doi.org/10.1136/jech-2014-203990"
+class="uri">https://doi.org/10.1136/jech-2014-203990</a></p>
+<p>Centers for Disease Control and Prevention (CDC). National Center for
+Health Statistics (NCHS). National Health and Nutrition Examination
+Survey Data. Hyattsville, MD: U.S. Department of Health and Human
+Services, Centers for Disease Control and Prevention, [2017-2018][<a
+href="https://wwwn.cdc.gov/nchs/nhanes/continuousnhanes/default.aspx?BeginYear=2017"
+class="uri">https://wwwn.cdc.gov/nchs/nhanes/continuousnhanes/default.aspx?BeginYear=2017</a>].</p>
+</div>
+
+
+
+</div>
+</div>
+
+</div>
+
+<script>
+
+// add bootstrap table styles to pandoc tables
+function bootstrapStylePandocTables() {
+  $('tr.odd').parent('tbody').parent('table').addClass('table table-condensed');
+}
+$(document).ready(function () {
+  bootstrapStylePandocTables();
+});
+
+
+</script>
+
+<!-- tabsets -->
+
+<script>
+$(document).ready(function () {
+  window.buildTabsets("TOC");
+});
+
+$(document).ready(function () {
+  $('.tabset-dropdown > .nav-tabs > li').click(function () {
+    $(this).parent().toggleClass('nav-tabs-open');
+  });
+});
+</script>
+
+<!-- code folding -->
+
+<script>
+$(document).ready(function ()  {
+
+    // temporarily add toc-ignore selector to headers for the consistency with Pandoc
+    $('.unlisted.unnumbered').addClass('toc-ignore')
+
+    // move toc-ignore selectors from section div to header
+    $('div.section.toc-ignore')
+        .removeClass('toc-ignore')
+        .children('h1,h2,h3,h4,h5').addClass('toc-ignore');
+
+    // establish options
+    var options = {
+      selectors: "h1,h2,h3",
+      theme: "bootstrap3",
+      context: '.toc-content',
+      hashGenerator: function (text) {
+        return text.replace(/[.\\/?&!#<>]/g, '').replace(/\s/g, '_');
+      },
+      ignoreSelector: ".toc-ignore",
+      scrollTo: 0
+    };
+    options.showAndHide = true;
+    options.smoothScroll = true;
+
+    // tocify
+    var toc = $("#TOC").tocify(options).data("toc-tocify");
+});
+</script>
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>

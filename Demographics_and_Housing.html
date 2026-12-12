@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+
+
+
+<title>Demographics and Housing Tenure</title>
+
+<script src="site_libs/header-attrs-2.32/header-attrs.js"></script>
+<script src="site_libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link href="site_libs/bootstrap-3.3.5/css/journal.min.css" rel="stylesheet" />
+<script src="site_libs/bootstrap-3.3.5/js/bootstrap.min.js"></script>
+<script src="site_libs/bootstrap-3.3.5/shim/html5shiv.min.js"></script>
+<script src="site_libs/bootstrap-3.3.5/shim/respond.min.js"></script>
+<style>h1 {font-size: 34px;}
+       h1.title {font-size: 38px;}
+       h2 {font-size: 30px;}
+       h3 {font-size: 24px;}
+       h4 {font-size: 18px;}
+       h5 {font-size: 16px;}
+       h6 {font-size: 12px;}
+       code {color: inherit; background-color: rgba(0, 0, 0, 0.04);}
+       pre:not([class]) { background-color: white }</style>
+<script src="site_libs/navigation-1.1/tabsets.js"></script>
+<link href="site_libs/highlightjs-9.12.0/default.css" rel="stylesheet" />
+<script src="site_libs/highlightjs-9.12.0/highlight.js"></script>
+<link href="site_libs/htmltools-fill-0.5.9/fill.css" rel="stylesheet" />
+<script src="site_libs/htmlwidgets-1.6.4/htmlwidgets.js"></script>
+<script src="site_libs/plotly-binding-4.12.1/plotly.js"></script>
+<script src="site_libs/typedarray-0.1/typedarray.min.js"></script>
+<link href="site_libs/crosstalk-1.2.2/css/crosstalk.min.css" rel="stylesheet" />
+<script src="site_libs/crosstalk-1.2.2/js/crosstalk.min.js"></script>
+<link href="site_libs/plotly-htmlwidgets-css-2.25.2/plotly-htmlwidgets.css" rel="stylesheet" />
+<script src="site_libs/plotly-main-2.25.2/plotly-latest.min.js"></script>
+<link href="site_libs/font-awesome-6.5.2/css/all.min.css" rel="stylesheet" />
+<link href="site_libs/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet" />
+
+<style type="text/css">
+  code{white-space: pre-wrap;}
+  span.smallcaps{font-variant: small-caps;}
+  span.underline{text-decoration: underline;}
+  div.column{display: inline-block; vertical-align: top; width: 50%;}
+  div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+  ul.task-list{list-style: none;}
+    </style>
+
+<style type="text/css">code{white-space: pre;}</style>
+<script type="text/javascript">
+if (window.hljs) {
+  hljs.configure({languages: []});
+  hljs.initHighlightingOnLoad();
+  if (document.readyState && document.readyState === "complete") {
+    window.setTimeout(function() { hljs.initHighlighting(); }, 0);
+  }
+}
+</script>
+
+
+
+
+
+
+
+
+
+<style type = "text/css">
+.main-container {
+  max-width: 940px;
+  margin-left: auto;
+  margin-right: auto;
+}
+img {
+  max-width:100%;
+}
+.tabbed-pane {
+  padding-top: 12px;
+}
+.html-widget {
+  margin-bottom: 20px;
+}
+button.code-folding-btn:focus {
+  outline: none;
+}
+summary {
+  display: list-item;
+}
+details > summary > p:only-child {
+  display: inline;
+}
+pre code {
+  padding: 0;
+}
+</style>
+
+
+<style type="text/css">
+.dropdown-submenu {
+  position: relative;
+}
+.dropdown-submenu>.dropdown-menu {
+  top: 0;
+  left: 100%;
+  margin-top: -6px;
+  margin-left: -1px;
+  border-radius: 0 6px 6px 6px;
+}
+.dropdown-submenu:hover>.dropdown-menu {
+  display: block;
+}
+.dropdown-submenu>a:after {
+  display: block;
+  content: " ";
+  float: right;
+  width: 0;
+  height: 0;
+  border-color: transparent;
+  border-style: solid;
+  border-width: 5px 0 5px 5px;
+  border-left-color: #cccccc;
+  margin-top: 5px;
+  margin-right: -10px;
+}
+.dropdown-submenu:hover>a:after {
+  border-left-color: #adb5bd;
+}
+.dropdown-submenu.pull-left {
+  float: none;
+}
+.dropdown-submenu.pull-left>.dropdown-menu {
+  left: -100%;
+  margin-left: 10px;
+  border-radius: 6px 0 6px 6px;
+}
+</style>
+
+<script type="text/javascript">
+// manage active state of menu based on current page
+$(document).ready(function () {
+  // active menu anchor
+  href = window.location.pathname
+  href = href.substr(href.lastIndexOf('/') + 1)
+  if (href === "")
+    href = "index.html";
+  var menuAnchor = $('a[href="' + href + '"]');
+
+  // mark the anchor link active (and if it's in a dropdown, also mark that active)
+  var dropdown = menuAnchor.closest('li.dropdown');
+  if (window.bootstrap) { // Bootstrap 4+
+    menuAnchor.addClass('active');
+    dropdown.find('> .dropdown-toggle').addClass('active');
+  } else { // Bootstrap 3
+    menuAnchor.parent().addClass('active');
+    dropdown.addClass('active');
+  }
+
+  // Navbar adjustments
+  var navHeight = $(".navbar").first().height() + 15;
+  var style = document.createElement('style');
+  var pt = "padding-top: " + navHeight + "px; ";
+  var mt = "margin-top: -" + navHeight + "px; ";
+  var css = "";
+  // offset scroll position for anchor links (for fixed navbar)
+  for (var i = 1; i <= 6; i++) {
+    css += ".section h" + i + "{ " + pt + mt + "}\n";
+  }
+  style.innerHTML = "body {" + pt + "padding-bottom: 40px; }\n" + css;
+  document.head.appendChild(style);
+});
+</script>
+
+<!-- tabsets -->
+
+<style type="text/css">
+.tabset-dropdown > .nav-tabs {
+  display: inline-table;
+  max-height: 500px;
+  min-height: 44px;
+  overflow-y: auto;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+
+.tabset-dropdown > .nav-tabs > li.active:before, .tabset-dropdown > .nav-tabs.nav-tabs-open:before {
+  content: "\e259";
+  font-family: 'Glyphicons Halflings';
+  display: inline-block;
+  padding: 10px;
+  border-right: 1px solid #ddd;
+}
+
+.tabset-dropdown > .nav-tabs.nav-tabs-open > li.active:before {
+  content: "\e258";
+  font-family: 'Glyphicons Halflings';
+  border: none;
+}
+
+.tabset-dropdown > .nav-tabs > li.active {
+  display: block;
+}
+
+.tabset-dropdown > .nav-tabs > li > a,
+.tabset-dropdown > .nav-tabs > li > a:focus,
+.tabset-dropdown > .nav-tabs > li > a:hover {
+  border: none;
+  display: inline-block;
+  border-radius: 4px;
+  background-color: transparent;
+}
+
+.tabset-dropdown > .nav-tabs.nav-tabs-open > li {
+  display: block;
+  float: none;
+}
+
+.tabset-dropdown > .nav-tabs > li {
+  display: none;
+}
+</style>
+
+<!-- code folding -->
+
+
+
+
+</head>
+
+<body>
+
+
+<div class="container-fluid main-container">
+
+
+
+
+<div class="navbar navbar-default  navbar-fixed-top" role="navigation">
+  <div class="container">
+    <div class="navbar-header">
+      <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-bs-toggle="collapse" data-target="#navbar" data-bs-target="#navbar">
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+        <span class="icon-bar"></span>
+      </button>
+      <a class="navbar-brand" href="index.html">Home</a>
+    </div>
+    <div id="navbar" class="navbar-collapse collapse">
+      <ul class="nav navbar-nav">
+        
+      </ul>
+      <ul class="nav navbar-nav navbar-right">
+        <li>
+  <a href="Page_1.html">Demographics</a>
+</li>
+<li>
+  <a href="Page_2.html">Education, Occupation, and Income</a>
+</li>
+<li>
+  <a href="Page_3.html">Mental Health</a>
+</li>
+<li>
+  <a href="Report.html">Report</a>
+</li>
+<li>
+  <a href="mailto:&lt;kad2243@columbia.edu&gt;">
+    <span class="fa fa-envelope fa-lg"></span>
+     
+  </a>
+</li>
+<li>
+  <a href="https://github.com/SophieGakis/SophieGakis.github.io">
+    <span class="fa fa-github fa-lg"></span>
+     
+  </a>
+</li>
+      </ul>
+    </div><!--/.nav-collapse -->
+  </div><!--/.container -->
+</div><!--/.navbar -->
+
+<div id="header">
+
+
+
+<h1 class="title toc-ignore">Demographics and Housing Tenure</h1>
+
+</div>
+
+
+<div id="overview" class="section level2">
+<h2>Overview</h2>
+<p>How does housing tenure differ across demographic groups? This page
+explores age, race/ethnicity, sex, and marital status using NHANES
+2017–2018 data.</p>
+<p>Of 5,856 participants ages 18 and older, 346 had missing
+housing-tenure information, leaving 5,510 participants for the main
+housing comparisons. The marital-status analysis is restricted to
+participants ages 20 and older with available marital-status
+information.</p>
+<p>Housing tenure describes whether participants live in homes that are
+owned/being bought, rented, or classified as other. It does not
+establish whether the participant personally owns the home. All analyses
+are exploratory and unweighted, describing the sampled participants
+rather than estimating national population percentages.</p>
+<p>Hover over the interactive charts to see counts and percentages.</p>
+<table>
+<caption>Housing tenure among participants ages 18+ with available
+housing data</caption>
+<thead>
+<tr class="header">
+<th align="left">Housing status</th>
+<th align="right">Participants</th>
+<th align="right">Percent</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td align="left">Owned/being bought</td>
+<td align="right">3254</td>
+<td align="right">59.1</td>
+</tr>
+<tr class="even">
+<td align="left">Rented</td>
+<td align="right">2126</td>
+<td align="right">38.6</td>
+</tr>
+<tr class="odd">
+<td align="left">Other</td>
+<td align="right">130</td>
+<td align="right">2.4</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div id="housing-tenure-by-age" class="section level2">
+<h2>Housing Tenure by Age</h2>
+<div class="plotly html-widget html-fill-item" id="htmlwidget-d1ab106d4b6ba7a55eff" style="width:672px;height:480px;"></div>
+<script type="application/json" data-for="htmlwidget-d1ab106d4b6ba7a55eff">{"x":{"data":[{"orientation":"v","width":[0.89999999999999991,0.90000000000000013,0.90000000000000036,0.90000000000000036],"base":[59.370725034199722,45.13350559862188,33.355795148247978,26.300784034212402],"x":[1,2,3,4],"y":[40.629274965800278,54.86649440137812,66.644204851752022,73.699215965787602],"text":["Age: 18–34<br>Housing: Owned/being bought<br>Participants: 594<br>Group total: 1462<br>Percent: 40.6%","Age: 35–49<br>Housing: Owned/being bought<br>Participants: 637<br>Group total: 1161<br>Percent: 54.9%","Age: 50–64<br>Housing: Owned/being bought<br>Participants: 989<br>Group total: 1484<br>Percent: 66.6%","Age: 65+<br>Housing: Owned/being bought<br>Participants: 1034<br>Group total: 1403<br>Percent: 73.7%"],"type":"bar","textposition":"none","marker":{"autocolorscale":false,"color":"rgba(55,126,184,1)","line":{"width":1.8897637795275593,"color":"transparent"}},"name":"Owned/being bought","legendgroup":"Owned/being bought","showlegend":true,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"orientation":"v","width":[0.89999999999999991,0.90000000000000013,0.90000000000000036,0.90000000000000036],"base":[3.0779753761969904,1.119724375538329,2.358490566037736,2.6372059871703493],"x":[1,2,3,4],"y":[56.292749658002734,44.013781223083555,30.997304582210241,23.663578047042051],"text":["Age: 18–34<br>Housing: Rented<br>Participants: 823<br>Group total: 1462<br>Percent: 56.3%","Age: 35–49<br>Housing: Rented<br>Participants: 511<br>Group total: 1161<br>Percent: 44%","Age: 50–64<br>Housing: Rented<br>Participants: 460<br>Group total: 1484<br>Percent: 31%","Age: 65+<br>Housing: Rented<br>Participants: 332<br>Group total: 1403<br>Percent: 23.7%"],"type":"bar","textposition":"none","marker":{"autocolorscale":false,"color":"rgba(255,127,0,1)","line":{"width":1.8897637795275593,"color":"transparent"}},"name":"Rented","legendgroup":"Rented","showlegend":true,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"orientation":"v","width":[0.89999999999999991,0.90000000000000013,0.90000000000000036,0.90000000000000036],"base":[0,0,0,0],"x":[1,2,3,4],"y":[3.0779753761969904,1.119724375538329,2.358490566037736,2.6372059871703493],"text":["Age: 18–34<br>Housing: Other<br>Participants: 45<br>Group total: 1462<br>Percent: 3.1%","Age: 35–49<br>Housing: Other<br>Participants: 13<br>Group total: 1161<br>Percent: 1.1%","Age: 50–64<br>Housing: Other<br>Participants: 35<br>Group total: 1484<br>Percent: 2.4%","Age: 65+<br>Housing: Other<br>Participants: 37<br>Group total: 1403<br>Percent: 2.6%"],"type":"bar","textposition":"none","marker":{"autocolorscale":false,"color":"rgba(153,153,153,1)","line":{"width":1.8897637795275593,"color":"transparent"}},"name":"Other","legendgroup":"Other","showlegend":true,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null}],"layout":{"margin":{"t":43.098381070983812,"r":7.9701120797011216,"b":120,"l":53.399750933997524},"paper_bgcolor":"rgba(255,255,255,1)","font":{"color":"rgba(0,0,0,1)","family":"","size":15.940224159402241},"title":{"text":"Housing tenure across age groups","font":{"color":"rgba(0,0,0,1)","family":"","size":19.128268991282692},"x":0,"xref":"paper"},"xaxis":{"domain":[0,1],"automargin":true,"type":"linear","autorange":false,"range":[0.40000000000000002,4.5999999999999996],"tickmode":"array","ticktext":["18–34","35–49","50–64","65+"],"tickvals":[1,2,3,4],"categoryorder":"array","categoryarray":["18–34","35–49","50–64","65+"],"nticks":null,"ticks":"","tickcolor":null,"ticklen":3.9850560398505603,"tickwidth":0,"showticklabels":true,"tickfont":{"color":"rgba(77,77,77,1)","family":"","size":12.7521793275218},"tickangle":-0,"showline":false,"linecolor":null,"linewidth":0,"showgrid":true,"gridcolor":"rgba(235,235,235,1)","gridwidth":0.72455564360919278,"zeroline":false,"anchor":"y","title":{"text":"Age group","font":{"color":"rgba(0,0,0,1)","family":"","size":15.940224159402241}},"hoverformat":".2f"},"yaxis":{"domain":[0,1],"automargin":true,"type":"linear","autorange":false,"range":[-5,105],"tickmode":"array","ticktext":["0%","25%","50%","75%","100%"],"tickvals":[0,24.999999999999996,50,75,100],"categoryorder":"array","categoryarray":["0%","25%","50%","75%","100%"],"nticks":null,"ticks":"","tickcolor":null,"ticklen":3.9850560398505608,"tickwidth":0,"showticklabels":true,"tickfont":{"color":"rgba(77,77,77,1)","family":"","size":12.7521793275218},"tickangle":-0,"showline":false,"linecolor":null,"linewidth":0,"showgrid":true,"gridcolor":"rgba(235,235,235,1)","gridwidth":0.72455564360919289,"zeroline":false,"anchor":"x","title":{"text":"Percentage within age group","font":{"color":"rgba(0,0,0,1)","family":"","size":15.940224159402241}},"hoverformat":".2f"},"shapes":[],"showlegend":true,"legend":{"bgcolor":null,"bordercolor":null,"borderwidth":0,"font":{"color":"rgba(0,0,0,1)","family":"","size":12.7521793275218},"title":{"text":"Housing tenure","font":{"color":"rgba(0,0,0,1)","family":"","size":15.940224159402241}},"orientation":"h","x":0,"y":-0.20000000000000001},"hovermode":"closest","barmode":"relative"},"config":{"doubleClick":"reset","modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false},"source":"A","attrs":{"bc492fa7a6c4":{"x":{},"y":{},"fill":{},"text":{},"type":"bar"}},"cur_data":"bc492fa7a6c4","visdat":{"bc492fa7a6c4":["function (y) ","x"]},"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+<p>The proportion living in owned/being-bought homes increased across
+age groups, from 40.6% among participants ages 18–34 to 54.9% among
+those ages 35–49, 66.6% among those ages 50–64, and 73.7% among those
+ages 65 and older. Renting showed the opposite pattern, declining from
+56.3% in the youngest group to 23.7% in the oldest group. These
+cross-sectional comparisons describe different age groups; they do not
+track individuals moving from renting to ownership.</p>
+</div>
+<div id="housing-tenure-by-race-and-ethnicity" class="section level2">
+<h2>Housing Tenure by Race and Ethnicity</h2>
+<div class="plotly html-widget html-fill-item" id="htmlwidget-d9911dbe7ded8b71f7ae" style="width:672px;height:480px;"></div>
+<script type="application/json" data-for="htmlwidget-d9911dbe7ded8b71f7ae">{"x":{"data":[{"orientation":"h","width":[0.89999999999999991,0.90000000000000013,0.90000000000000036,0.90000000000000036,0.90000000000000036,0.90000000000000036],"base":[47.727272727272727,53.600000000000001,29.143150333504362,52.799999999999997,34.318766066838045,47.719298245614041],"x":[52.272727272727273,46.399999999999999,70.856849666495634,47.200000000000003,65.681233933161963,52.280701754385959],"y":[1,2,3,4,5,6],"text":["Race/ethnicity: Mexican American<br>Housing: Owned/being bought<br>Participants: 391<br>Group total: 748<br>Percent: 52.3%","Race/ethnicity: Other Hispanic<br>Housing: Owned/being bought<br>Participants: 232<br>Group total: 500<br>Percent: 46.4%","Race/ethnicity: NH White<br>Housing: Owned/being bought<br>Participants: 1381<br>Group total: 1949<br>Percent: 70.9%","Race/ethnicity: NH Black<br>Housing: Owned/being bought<br>Participants: 590<br>Group total: 1250<br>Percent: 47.2%","Race/ethnicity: NH Asian<br>Housing: Owned/being bought<br>Participants: 511<br>Group total: 778<br>Percent: 65.7%","Race/ethnicity: Other/Multiracial<br>Housing: Owned/being bought<br>Participants: 149<br>Group total: 285<br>Percent: 52.3%"],"type":"bar","textposition":"none","marker":{"autocolorscale":false,"color":"rgba(55,126,184,1)","line":{"width":1.8897637795275593,"color":"transparent"}},"name":"Owned/being bought","legendgroup":"Owned/being bought","showlegend":true,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"orientation":"h","width":[0.89999999999999991,0.90000000000000013,0.90000000000000036,0.90000000000000036,0.90000000000000036,0.90000000000000036],"base":[1.2032085561497325,2.2000000000000002,3.3863519753719857,2.0800000000000001,0.89974293059125965,3.8596491228070176],"x":[46.524064171122994,51.399999999999999,25.756798358132375,50.719999999999999,33.419023136246786,43.859649122807021],"y":[1,2,3,4,5,6],"text":["Race/ethnicity: Mexican American<br>Housing: Rented<br>Participants: 348<br>Group total: 748<br>Percent: 46.5%","Race/ethnicity: Other Hispanic<br>Housing: Rented<br>Participants: 257<br>Group total: 500<br>Percent: 51.4%","Race/ethnicity: NH White<br>Housing: Rented<br>Participants: 502<br>Group total: 1949<br>Percent: 25.8%","Race/ethnicity: NH Black<br>Housing: Rented<br>Participants: 634<br>Group total: 1250<br>Percent: 50.7%","Race/ethnicity: NH Asian<br>Housing: Rented<br>Participants: 260<br>Group total: 778<br>Percent: 33.4%","Race/ethnicity: Other/Multiracial<br>Housing: Rented<br>Participants: 125<br>Group total: 285<br>Percent: 43.9%"],"type":"bar","textposition":"none","marker":{"autocolorscale":false,"color":"rgba(255,127,0,1)","line":{"width":1.8897637795275593,"color":"transparent"}},"name":"Rented","legendgroup":"Rented","showlegend":true,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"orientation":"h","width":[0.89999999999999991,0.90000000000000013,0.90000000000000036,0.90000000000000036,0.90000000000000036,0.90000000000000036],"base":[0,0,0,0,0,0],"x":[1.2032085561497325,2.2000000000000002,3.3863519753719857,2.0800000000000001,0.89974293059125965,3.8596491228070176],"y":[1,2,3,4,5,6],"text":["Race/ethnicity: Mexican American<br>Housing: Other<br>Participants: 9<br>Group total: 748<br>Percent: 1.2%","Race/ethnicity: Other Hispanic<br>Housing: Other<br>Participants: 11<br>Group total: 500<br>Percent: 2.2%","Race/ethnicity: NH White<br>Housing: Other<br>Participants: 66<br>Group total: 1949<br>Percent: 3.4%","Race/ethnicity: NH Black<br>Housing: Other<br>Participants: 26<br>Group total: 1250<br>Percent: 2.1%","Race/ethnicity: NH Asian<br>Housing: Other<br>Participants: 7<br>Group total: 778<br>Percent: 0.9%","Race/ethnicity: Other/Multiracial<br>Housing: Other<br>Participants: 11<br>Group total: 285<br>Percent: 3.9%"],"type":"bar","textposition":"none","marker":{"autocolorscale":false,"color":"rgba(153,153,153,1)","line":{"width":1.8897637795275593,"color":"transparent"}},"name":"Other","legendgroup":"Other","showlegend":true,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null}],"layout":{"margin":{"t":23.970112079701121,"r":7.9701120797011216,"b":120,"l":150},"paper_bgcolor":"rgba(255,255,255,1)","font":{"color":"rgba(0,0,0,1)","family":"","size":15.940224159402241},"xaxis":{"domain":[0,1],"automargin":true,"type":"linear","autorange":false,"range":[-5,105],"tickmode":"array","ticktext":["0%","25%","50%","75%","100%"],"tickvals":[0,24.999999999999996,50,75,100],"categoryorder":"array","categoryarray":["0%","25%","50%","75%","100%"],"nticks":null,"ticks":"","tickcolor":null,"ticklen":3.9850560398505603,"tickwidth":0,"showticklabels":true,"tickfont":{"color":"rgba(77,77,77,1)","family":"","size":12.7521793275218},"tickangle":-0,"showline":false,"linecolor":null,"linewidth":0,"showgrid":true,"gridcolor":"rgba(235,235,235,1)","gridwidth":0.72455564360919278,"zeroline":false,"anchor":"y","title":{"text":"Percentage within racial/ethnic group","font":{"color":"rgba(0,0,0,1)","family":"","size":15.940224159402241}},"hoverformat":".2f"},"yaxis":{"domain":[0,1],"automargin":true,"type":"linear","autorange":false,"range":[0.40000000000000002,6.5999999999999996],"tickmode":"array","ticktext":["Mexican American","Other Hispanic","NH White","NH Black","NH Asian","Other/Multiracial"],"tickvals":[1,2,3,3.9999999999999996,5,6],"categoryorder":"array","categoryarray":["Mexican American","Other Hispanic","NH White","NH Black","NH Asian","Other/Multiracial"],"nticks":null,"ticks":"","tickcolor":null,"ticklen":3.9850560398505608,"tickwidth":0,"showticklabels":true,"tickfont":{"color":"rgba(77,77,77,1)","family":"","size":12.7521793275218},"tickangle":-0,"showline":false,"linecolor":null,"linewidth":0,"showgrid":true,"gridcolor":"rgba(235,235,235,1)","gridwidth":0.72455564360919289,"zeroline":false,"anchor":"x","title":{"text":"","font":{"color":"rgba(0,0,0,1)","family":"","size":15.940224159402241}},"hoverformat":".2f"},"shapes":[],"showlegend":true,"legend":{"bgcolor":null,"bordercolor":null,"borderwidth":0,"font":{"color":"rgba(0,0,0,1)","family":"","size":12.7521793275218},"title":{"text":"Housing tenure","font":{"color":"rgba(0,0,0,1)","family":"","size":15.940224159402241}},"orientation":"h","x":0,"y":-0.25},"hovermode":"closest","barmode":"relative"},"config":{"doubleClick":"reset","modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false},"source":"A","attrs":{"bc4920405ea0":{"x":{},"y":{},"fill":{},"text":{},"type":"bar"}},"cur_data":"bc4920405ea0","visdat":{"bc4920405ea0":["function (y) ","x"]},"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+<p>NH = non-Hispanic. NHANES 2017–2018; adults ages 18+. Percentages are
+unweighted and calculated within each racial/ethnic group.</p>
+<p>Housing tenure varied across racial and ethnic groups. The proportion
+living in owned/being-bought homes was highest among non-Hispanic White
+participants (70.9%), followed by non-Hispanic Asian participants
+(65.7%). The corresponding proportions were 52.3% among Mexican American
+participants, 52.3% among Other/Multiracial participants, 47.2% among
+non-Hispanic Black participants, and 46.4% among Other Hispanic
+participants. These unadjusted comparisons do not account for
+differences in age, income, or other characteristics across groups.</p>
+</div>
+<div id="housing-tenure-by-marital-status" class="section level2">
+<h2>Housing Tenure by Marital Status</h2>
+<div class="plotly html-widget html-fill-item" id="htmlwidget-9cebf4f353937d1e06e5" style="width:672px;height:480px;"></div>
+<script type="application/json" data-for="htmlwidget-9cebf4f353937d1e06e5">{"x":{"data":[{"orientation":"h","width":[0.89999999999999991,0.90000000000000013,0.90000000000000036,0.90000000000000036,0.90000000000000036,0.90000000000000036],"base":[29.064804035700426,32.258064516129032,45.779220779220779,58.421052631578945,54.564983888292161,64.646464646464651],"x":[70.935195964299567,67.741935483870975,54.220779220779221,41.578947368421055,45.435016111707839,35.353535353535349],"y":[1,2,3,4,5,6],"text":["Marital status: Married<br>Housing: Owned/being bought<br>Participants: 1828<br>Group total: 2577<br>Percent: 70.9%","Marital status: Widowed<br>Housing: Owned/being bought<br>Participants: 294<br>Group total: 434<br>Percent: 67.7%","Marital status: Divorced<br>Housing: Owned/being bought<br>Participants: 334<br>Group total: 616<br>Percent: 54.2%","Marital status: Separated<br>Housing: Owned/being bought<br>Participants: 79<br>Group total: 190<br>Percent: 41.6%","Marital status: Never married<br>Housing: Owned/being bought<br>Participants: 423<br>Group total: 931<br>Percent: 45.4%","Marital status: Living with partner<br>Housing: Owned/being bought<br>Participants: 175<br>Group total: 495<br>Percent: 35.4%"],"type":"bar","textposition":"none","marker":{"autocolorscale":false,"color":"rgba(55,126,184,1)","line":{"width":1.8897637795275593,"color":"transparent"}},"name":"Owned/being bought","legendgroup":"Owned/being bought","showlegend":true,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"orientation":"h","width":[0.89999999999999991,0.90000000000000013,0.90000000000000036,0.90000000000000036,0.90000000000000036,0.90000000000000036],"base":[1.5521924718665114,3.4562211981566819,2.9220779220779223,0.52631578947368418,3.9742212674543502,2.4242424242424243],"x":[27.512611563833914,28.801843317972349,42.857142857142854,57.89473684210526,50.590762620837808,62.222222222222229],"y":[1,2,3,4,5,6],"text":["Marital status: Married<br>Housing: Rented<br>Participants: 709<br>Group total: 2577<br>Percent: 27.5%","Marital status: Widowed<br>Housing: Rented<br>Participants: 125<br>Group total: 434<br>Percent: 28.8%","Marital status: Divorced<br>Housing: Rented<br>Participants: 264<br>Group total: 616<br>Percent: 42.9%","Marital status: Separated<br>Housing: Rented<br>Participants: 110<br>Group total: 190<br>Percent: 57.9%","Marital status: Never married<br>Housing: Rented<br>Participants: 471<br>Group total: 931<br>Percent: 50.6%","Marital status: Living with partner<br>Housing: Rented<br>Participants: 308<br>Group total: 495<br>Percent: 62.2%"],"type":"bar","textposition":"none","marker":{"autocolorscale":false,"color":"rgba(255,127,0,1)","line":{"width":1.8897637795275593,"color":"transparent"}},"name":"Rented","legendgroup":"Rented","showlegend":true,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"orientation":"h","width":[0.89999999999999991,0.90000000000000013,0.90000000000000036,0.90000000000000036,0.90000000000000036,0.90000000000000036],"base":[0,0,0,0,0,0],"x":[1.5521924718665114,3.4562211981566819,2.9220779220779223,0.52631578947368418,3.9742212674543502,2.4242424242424243],"y":[1,2,3,4,5,6],"text":["Marital status: Married<br>Housing: Other<br>Participants: 40<br>Group total: 2577<br>Percent: 1.6%","Marital status: Widowed<br>Housing: Other<br>Participants: 15<br>Group total: 434<br>Percent: 3.5%","Marital status: Divorced<br>Housing: Other<br>Participants: 18<br>Group total: 616<br>Percent: 2.9%","Marital status: Separated<br>Housing: Other<br>Participants: 1<br>Group total: 190<br>Percent: 0.5%","Marital status: Never married<br>Housing: Other<br>Participants: 37<br>Group total: 931<br>Percent: 4%","Marital status: Living with partner<br>Housing: Other<br>Participants: 12<br>Group total: 495<br>Percent: 2.4%"],"type":"bar","textposition":"none","marker":{"autocolorscale":false,"color":"rgba(153,153,153,1)","line":{"width":1.8897637795275593,"color":"transparent"}},"name":"Other","legendgroup":"Other","showlegend":true,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null}],"layout":{"margin":{"t":23.970112079701121,"r":7.9701120797011216,"b":120,"l":150},"paper_bgcolor":"rgba(255,255,255,1)","font":{"color":"rgba(0,0,0,1)","family":"","size":15.940224159402241},"xaxis":{"domain":[0,1],"automargin":true,"type":"linear","autorange":false,"range":[-5,105],"tickmode":"array","ticktext":["0%","25%","50%","75%","100%"],"tickvals":[0,24.999999999999996,50,75,100],"categoryorder":"array","categoryarray":["0%","25%","50%","75%","100%"],"nticks":null,"ticks":"","tickcolor":null,"ticklen":3.9850560398505603,"tickwidth":0,"showticklabels":true,"tickfont":{"color":"rgba(77,77,77,1)","family":"","size":12.7521793275218},"tickangle":-0,"showline":false,"linecolor":null,"linewidth":0,"showgrid":true,"gridcolor":"rgba(235,235,235,1)","gridwidth":0.72455564360919278,"zeroline":false,"anchor":"y","title":{"text":"Percentage within marital-status group","font":{"color":"rgba(0,0,0,1)","family":"","size":15.940224159402241}},"hoverformat":".2f"},"yaxis":{"domain":[0,1],"automargin":true,"type":"linear","autorange":false,"range":[0.40000000000000002,6.5999999999999996],"tickmode":"array","ticktext":["Married","Widowed","Divorced","Separated","Never married","Living with partner"],"tickvals":[1,2,3,3.9999999999999996,5,6],"categoryorder":"array","categoryarray":["Married","Widowed","Divorced","Separated","Never married","Living with partner"],"nticks":null,"ticks":"","tickcolor":null,"ticklen":3.9850560398505608,"tickwidth":0,"showticklabels":true,"tickfont":{"color":"rgba(77,77,77,1)","family":"","size":12.7521793275218},"tickangle":-0,"showline":false,"linecolor":null,"linewidth":0,"showgrid":true,"gridcolor":"rgba(235,235,235,1)","gridwidth":0.72455564360919289,"zeroline":false,"anchor":"x","title":{"text":"","font":{"color":"rgba(0,0,0,1)","family":"","size":15.940224159402241}},"hoverformat":".2f"},"shapes":[],"showlegend":true,"legend":{"bgcolor":null,"bordercolor":null,"borderwidth":0,"font":{"color":"rgba(0,0,0,1)","family":"","size":12.7521793275218},"title":{"text":"Housing tenure","font":{"color":"rgba(0,0,0,1)","family":"","size":15.940224159402241}},"orientation":"h","x":0,"y":-0.25},"hovermode":"closest","barmode":"relative"},"config":{"doubleClick":"reset","modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false},"source":"A","attrs":{"bc4912232666":{"x":{},"y":{},"fill":{},"text":{},"type":"bar"}},"cur_data":"bc4912232666","visdat":{"bc4912232666":["function (y) ","x"]},"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+<p>NHANES 2017–2018; adults ages 20+. Percentages are unweighted and
+calculated within each marital-status group.</p>
+<p>Among participants ages 20 and older with available marital-status
+and housing data, those who were married (70.9%) or widowed (67.7%) most
+frequently lived in owned/being-bought homes. This proportion was lower
+among divorced participants (54.2%), never-married participants (45.4%),
+separated participants (41.6%), and participants living with a partner
+(35.4%). Renting was most common among those living with a partner
+(62.2%) or separated (57.9%). Differences in age and economic
+circumstances may contribute to these patterns; these comparisons do not
+establish an effect of marital status on housing.</p>
+</div>
+<div id="housing-tenure-by-sex" class="section level2">
+<h2>Housing Tenure by Sex</h2>
+<div class="plotly html-widget html-fill-item" id="htmlwidget-98f82d2a4c1ffd206dd0" style="width:672px;height:480px;"></div>
+<script type="application/json" data-for="htmlwidget-98f82d2a4c1ffd206dd0">{"x":{"data":[{"orientation":"v","width":[0.89999999999999991,0.90000000000000013],"base":[40.27673896783844,41.572637517630469],"x":[1,2],"y":[59.72326103216156,58.427362482369531],"text":["Sex: Male<br>Housing: Owned/being bought<br>Participants: 1597<br>Group total: 2674<br>Percent: 59.7%","Sex: Female<br>Housing: Owned/being bought<br>Participants: 1657<br>Group total: 2836<br>Percent: 58.4%"],"type":"bar","textposition":"none","marker":{"autocolorscale":false,"color":"rgba(55,126,184,1)","line":{"width":1.8897637795275593,"color":"transparent"}},"name":"Owned/being bought","legendgroup":"Owned/being bought","showlegend":true,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"orientation":"v","width":[0.89999999999999991,0.90000000000000013],"base":[2.6178010471204187,2.1156558533145273],"x":[1,2],"y":[37.658937920718024,39.45698166431594],"text":["Sex: Male<br>Housing: Rented<br>Participants: 1007<br>Group total: 2674<br>Percent: 37.7%","Sex: Female<br>Housing: Rented<br>Participants: 1119<br>Group total: 2836<br>Percent: 39.5%"],"type":"bar","textposition":"none","marker":{"autocolorscale":false,"color":"rgba(255,127,0,1)","line":{"width":1.8897637795275593,"color":"transparent"}},"name":"Rented","legendgroup":"Rented","showlegend":true,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"orientation":"v","width":[0.89999999999999991,0.90000000000000013],"base":[0,0],"x":[1,2],"y":[2.6178010471204187,2.1156558533145273],"text":["Sex: Male<br>Housing: Other<br>Participants: 70<br>Group total: 2674<br>Percent: 2.6%","Sex: Female<br>Housing: Other<br>Participants: 60<br>Group total: 2836<br>Percent: 2.1%"],"type":"bar","textposition":"none","marker":{"autocolorscale":false,"color":"rgba(153,153,153,1)","line":{"width":1.8897637795275593,"color":"transparent"}},"name":"Other","legendgroup":"Other","showlegend":true,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null}],"layout":{"margin":{"t":23.970112079701121,"r":7.9701120797011216,"b":120,"l":53.399750933997524},"paper_bgcolor":"rgba(255,255,255,1)","font":{"color":"rgba(0,0,0,1)","family":"","size":15.940224159402241},"xaxis":{"domain":[0,1],"automargin":true,"type":"linear","autorange":false,"range":[0.40000000000000002,2.6000000000000001],"tickmode":"array","ticktext":["Male","Female"],"tickvals":[1,2],"categoryorder":"array","categoryarray":["Male","Female"],"nticks":null,"ticks":"","tickcolor":null,"ticklen":3.9850560398505603,"tickwidth":0,"showticklabels":true,"tickfont":{"color":"rgba(77,77,77,1)","family":"","size":12.7521793275218},"tickangle":-0,"showline":false,"linecolor":null,"linewidth":0,"showgrid":true,"gridcolor":"rgba(235,235,235,1)","gridwidth":0.72455564360919278,"zeroline":false,"anchor":"y","title":{"text":"Sex","font":{"color":"rgba(0,0,0,1)","family":"","size":15.940224159402241}},"hoverformat":".2f"},"yaxis":{"domain":[0,1],"automargin":true,"type":"linear","autorange":false,"range":[-5,105],"tickmode":"array","ticktext":["0%","25%","50%","75%","100%"],"tickvals":[0,24.999999999999996,50,75,100],"categoryorder":"array","categoryarray":["0%","25%","50%","75%","100%"],"nticks":null,"ticks":"","tickcolor":null,"ticklen":3.9850560398505608,"tickwidth":0,"showticklabels":true,"tickfont":{"color":"rgba(77,77,77,1)","family":"","size":12.7521793275218},"tickangle":-0,"showline":false,"linecolor":null,"linewidth":0,"showgrid":true,"gridcolor":"rgba(235,235,235,1)","gridwidth":0.72455564360919289,"zeroline":false,"anchor":"x","title":{"text":"Percentage within sex group","font":{"color":"rgba(0,0,0,1)","family":"","size":15.940224159402241}},"hoverformat":".2f"},"shapes":[],"showlegend":true,"legend":{"bgcolor":null,"bordercolor":null,"borderwidth":0,"font":{"color":"rgba(0,0,0,1)","family":"","size":12.7521793275218},"title":{"text":"Housing tenure","font":{"color":"rgba(0,0,0,1)","family":"","size":15.940224159402241}},"orientation":"h","x":0,"y":-0.20000000000000001},"hovermode":"closest","barmode":"relative"},"config":{"doubleClick":"reset","modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false},"source":"A","attrs":{"bc49517c21a7":{"x":{},"y":{},"fill":{},"text":{},"type":"bar"}},"cur_data":"bc49517c21a7","visdat":{"bc49517c21a7":["function (y) ","x"]},"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+<p>NHANES 2017–2018; adults ages 18+. Percentages are unweighted and
+calculated within each sex group.</p>
+<p>Housing tenure differed little by sex in this sample. Among male
+participants, 59.7% lived in owned/being-bought homes, compared with
+58.4% of female participants. Renting was reported by 37.7% of male
+participants and 39.5% of female participants. These are unadjusted
+descriptive comparisons.</p>
+</div>
+<div id="housing-tenure-by-raceethnicity-within-age-groups"
+class="section level2">
+<h2>Housing Tenure by Race/Ethnicity Within Age Groups</h2>
+<div id="htmlwidget-2718d171f5582228c501" style="width:672px;height:650px;" class="plotly html-widget"></div>
+<script type="application/json" data-for="htmlwidget-2718d171f5582228c501">{"x":{"data":[{"x":[41.078838174273855,30.158730158730158,49.892933618843685,24.758842443729904,50.230414746543786,38],"y":[1,2,3,4,5,6],"text":["Age: 18–34<br>Race/ethnicity: Mexican American<br>Participants: 241<br>Owned/being bought: 41.1%","Age: 18–34<br>Race/ethnicity: Other Hispanic<br>Participants: 126<br>Owned/being bought: 30.2%","Age: 18–34<br>Race/ethnicity: NH White<br>Participants: 467<br>Owned/being bought: 49.9%","Age: 18–34<br>Race/ethnicity: NH Black<br>Participants: 311<br>Owned/being bought: 24.8%","Age: 18–34<br>Race/ethnicity: NH Asian<br>Participants: 217<br>Owned/being bought: 50.2%","Age: 18–34<br>Race/ethnicity: Other/Multiracial<br>Participants: 100<br>Owned/being bought: 38%"],"type":"scatter","mode":"markers","marker":{"autocolorscale":false,"color":"rgba(55,126,184,1)","opacity":1,"size":11.338582677165356,"symbol":"circle","line":{"width":1.8897637795275593,"color":"rgba(55,126,184,1)"}},"hoveron":"points","showlegend":false,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"x":[41.666666666666671,34.693877551020407,69.916434540389972,44.444444444444443,64.141414141414145,52.307692307692314],"y":[1,2,3,4,5,6],"text":["Age: 35–49<br>Race/ethnicity: Mexican American<br>Participants: 180<br>Owned/being bought: 41.7%","Age: 35–49<br>Race/ethnicity: Other Hispanic<br>Participants: 98<br>Owned/being bought: 34.7%","Age: 35–49<br>Race/ethnicity: NH White<br>Participants: 359<br>Owned/being bought: 69.9%","Age: 35–49<br>Race/ethnicity: NH Black<br>Participants: 261<br>Owned/being bought: 44.4%","Age: 35–49<br>Race/ethnicity: NH Asian<br>Participants: 198<br>Owned/being bought: 64.1%","Age: 35–49<br>Race/ethnicity: Other/Multiracial<br>Participants: 65<br>Owned/being bought: 52.3%"],"type":"scatter","mode":"markers","marker":{"autocolorscale":false,"color":"rgba(55,126,184,1)","opacity":1,"size":11.338582677165356,"symbol":"circle","line":{"width":1.8897637795275593,"color":"rgba(55,126,184,1)"}},"hoveron":"points","showlegend":false,"xaxis":"x2","yaxis":"y","hoverinfo":"text","frame":null},{"x":[63.942307692307686,59.428571428571431,75.539568345323744,56.684491978609628,75.720164609053498,61.194029850746269],"y":[1,2,3,4,5,6],"text":["Age: 50–64<br>Race/ethnicity: Mexican American<br>Participants: 208<br>Owned/being bought: 63.9%","Age: 50–64<br>Race/ethnicity: Other Hispanic<br>Participants: 175<br>Owned/being bought: 59.4%","Age: 50–64<br>Race/ethnicity: NH White<br>Participants: 417<br>Owned/being bought: 75.5%","Age: 50–64<br>Race/ethnicity: NH Black<br>Participants: 374<br>Owned/being bought: 56.7%","Age: 50–64<br>Race/ethnicity: NH Asian<br>Participants: 243<br>Owned/being bought: 75.7%","Age: 50–64<br>Race/ethnicity: Other/Multiracial<br>Participants: 67<br>Owned/being bought: 61.2%"],"type":"scatter","mode":"markers","marker":{"autocolorscale":false,"color":"rgba(55,126,184,1)","opacity":1,"size":11.338582677165356,"symbol":"circle","line":{"width":1.8897637795275593,"color":"rgba(55,126,184,1)"}},"hoveron":"points","showlegend":false,"xaxis":"x","yaxis":"y2","hoverinfo":"text","frame":null},{"x":[70.588235294117652,55.445544554455452,82.436260623229458,60.855263157894733,75.833333333333329,67.924528301886795],"y":[1,2,3,4,5,6],"text":["Age: 65+<br>Race/ethnicity: Mexican American<br>Participants: 119<br>Owned/being bought: 70.6%","Age: 65+<br>Race/ethnicity: Other Hispanic<br>Participants: 101<br>Owned/being bought: 55.4%","Age: 65+<br>Race/ethnicity: NH White<br>Participants: 706<br>Owned/being bought: 82.4%","Age: 65+<br>Race/ethnicity: NH Black<br>Participants: 304<br>Owned/being bought: 60.9%","Age: 65+<br>Race/ethnicity: NH Asian<br>Participants: 120<br>Owned/being bought: 75.8%","Age: 65+<br>Race/ethnicity: Other/Multiracial<br>Participants: 53<br>Owned/being bought: 67.9%"],"type":"scatter","mode":"markers","marker":{"autocolorscale":false,"color":"rgba(55,126,184,1)","opacity":1,"size":11.338582677165356,"symbol":"circle","line":{"width":1.8897637795275593,"color":"rgba(55,126,184,1)"}},"hoveron":"points","showlegend":false,"xaxis":"x2","yaxis":"y2","hoverinfo":"text","frame":null}],"layout":{"margin":{"t":34.995433789954348,"r":7.3059360730593621,"b":80,"l":150},"paper_bgcolor":"rgba(255,255,255,1)","font":{"color":"rgba(0,0,0,1)","family":"","size":14.611872146118724},"xaxis":{"domain":[0,0.48912807131985214],"automargin":true,"type":"linear","autorange":false,"range":[-5,105],"tickmode":"array","ticktext":["0%","50%","100%"],"tickvals":[0,50,100],"categoryorder":"array","categoryarray":["0%","50%","100%"],"nticks":null,"ticks":"","tickcolor":null,"ticklen":3.6529680365296811,"tickwidth":0,"showticklabels":true,"tickfont":{"color":"rgba(77,77,77,1)","family":"","size":11.68949771689498},"tickangle":-0,"showline":false,"linecolor":null,"linewidth":0,"showgrid":true,"gridcolor":"rgba(235,235,235,1)","gridwidth":0.66417600664176002,"zeroline":false,"anchor":"y2","title":"","hoverformat":".2f"},"annotations":[{"text":"Percentage living in owned/being-bought homes","x":0.5,"y":0,"showarrow":false,"ax":0,"ay":0,"font":{"color":"rgba(0,0,0,1)","family":"","size":14.611872146118724},"xref":"paper","yref":"paper","textangle":-0,"xanchor":"center","yanchor":"top","annotationType":"axis","yshift":-21.917808219178081},{"text":"18–34","x":0.24456403565992607,"y":1,"showarrow":false,"ax":0,"ay":0,"font":{"color":"rgba(26,26,26,1)","family":"","size":11.68949771689498},"xref":"paper","yref":"paper","textangle":-0,"xanchor":"center","yanchor":"bottom"},{"text":"35–49","x":0.75543596434007387,"y":1,"showarrow":false,"ax":0,"ay":0,"font":{"color":"rgba(26,26,26,1)","family":"","size":11.68949771689498},"xref":"paper","yref":"paper","textangle":-0,"xanchor":"center","yanchor":"bottom"},{"text":"50–64","x":0.24456403565992607,"y":0.4780821917808219,"showarrow":false,"ax":0,"ay":0,"font":{"color":"rgba(26,26,26,1)","family":"","size":11.68949771689498},"xref":"paper","yref":"paper","textangle":-0,"xanchor":"center","yanchor":"bottom"},{"text":"65+","x":0.75543596434007387,"y":0.4780821917808219,"showarrow":false,"ax":0,"ay":0,"font":{"color":"rgba(26,26,26,1)","family":"","size":11.68949771689498},"xref":"paper","yref":"paper","textangle":-0,"xanchor":"center","yanchor":"bottom"}],"yaxis":{"domain":[0.5219178082191781,1],"automargin":true,"type":"linear","autorange":false,"range":[0.40000000000000002,6.5999999999999996],"tickmode":"array","ticktext":["Mexican American","Other Hispanic","NH White","NH Black","NH Asian","Other/Multiracial"],"tickvals":[1,2,3,3.9999999999999996,5,6],"categoryorder":"array","categoryarray":["Mexican American","Other Hispanic","NH White","NH Black","NH Asian","Other/Multiracial"],"nticks":null,"ticks":"","tickcolor":null,"ticklen":3.6529680365296811,"tickwidth":0,"showticklabels":true,"tickfont":{"color":"rgba(77,77,77,1)","family":"","size":11.68949771689498},"tickangle":-0,"showline":false,"linecolor":null,"linewidth":0,"showgrid":true,"gridcolor":"rgba(235,235,235,1)","gridwidth":0.66417600664176002,"zeroline":false,"anchor":"x","title":"","hoverformat":".2f"},"shapes":[{"type":"rect","fillcolor":null,"line":{"color":null,"width":0,"linetype":[]},"yref":"paper","xref":"paper","layer":"below","x0":0,"x1":0.48912807131985214,"y0":0,"y1":23.37899543378996,"yanchor":1,"ysizemode":"pixel"},{"type":"rect","fillcolor":null,"line":{"color":null,"width":0,"linetype":[]},"yref":"paper","xref":"paper","layer":"below","x0":0.51087192868014786,"x1":1,"y0":0,"y1":23.37899543378996,"yanchor":1,"ysizemode":"pixel"},{"type":"rect","fillcolor":null,"line":{"color":null,"width":0,"linetype":[]},"yref":"paper","xref":"paper","layer":"below","x0":0,"x1":0.48912807131985214,"y0":0,"y1":23.37899543378996,"yanchor":0.4780821917808219,"ysizemode":"pixel"},{"type":"rect","fillcolor":null,"line":{"color":null,"width":0,"linetype":[]},"yref":"paper","xref":"paper","layer":"below","x0":0.51087192868014786,"x1":1,"y0":0,"y1":23.37899543378996,"yanchor":0.4780821917808219,"ysizemode":"pixel"}],"xaxis2":{"type":"linear","autorange":false,"range":[-5,105],"tickmode":"array","ticktext":["0%","50%","100%"],"tickvals":[0,50,100],"categoryorder":"array","categoryarray":["0%","50%","100%"],"nticks":null,"ticks":"","tickcolor":null,"ticklen":3.6529680365296811,"tickwidth":0,"showticklabels":true,"tickfont":{"color":"rgba(77,77,77,1)","family":"","size":11.68949771689498},"tickangle":-0,"showline":false,"linecolor":null,"linewidth":0,"showgrid":true,"domain":[0.51087192868014786,1],"gridcolor":"rgba(235,235,235,1)","gridwidth":0.66417600664176002,"zeroline":false,"anchor":"y2","title":"","hoverformat":".2f"},"yaxis2":{"type":"linear","autorange":false,"range":[0.40000000000000002,6.5999999999999996],"tickmode":"array","ticktext":["Mexican American","Other Hispanic","NH White","NH Black","NH Asian","Other/Multiracial"],"tickvals":[1,2,3,3.9999999999999996,5,6],"categoryorder":"array","categoryarray":["Mexican American","Other Hispanic","NH White","NH Black","NH Asian","Other/Multiracial"],"nticks":null,"ticks":"","tickcolor":null,"ticklen":3.6529680365296811,"tickwidth":0,"showticklabels":true,"tickfont":{"color":"rgba(77,77,77,1)","family":"","size":11.68949771689498},"tickangle":-0,"showline":false,"linecolor":null,"linewidth":0,"showgrid":true,"domain":[0,0.4780821917808219],"gridcolor":"rgba(235,235,235,1)","gridwidth":0.66417600664176002,"zeroline":false,"anchor":"x","title":"","hoverformat":".2f"},"showlegend":false,"legend":{"bgcolor":null,"bordercolor":null,"borderwidth":0,"font":{"color":"rgba(0,0,0,1)","family":"","size":11.68949771689498}},"hovermode":"closest","height":650,"barmode":"relative"},"config":{"doubleClick":"reset","modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false},"source":"A","attrs":{"bc4915781006":{"x":{},"y":{},"text":{},"type":"scatter"}},"cur_data":"bc4915781006","visdat":{"bc4915781006":["function (y) ","x"]},"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+<p>NH = non-Hispanic. NHANES 2017–2018; adults ages 18+. Percentages are
+unweighted and calculated within each age and racial/ethnic group. Hover
+over points to see subgroup sample sizes. Small subgroups should be
+interpreted cautiously.</p>
+<p>Racial and ethnic differences in housing tenure remained visible
+within broad age groups. Among participants ages 18–34, 49.9% of
+non-Hispanic White participants and 24.8% of non-Hispanic Black
+participants lived in owned/being-bought homes. Among those ages 65 and
+older, the corresponding percentages were 82.4% and 60.9%.</p>
+<p>The patterns also varied across Hispanic groups. For example, among
+participants ages 65 and older, 70.6% of Mexican American participants
+lived in owned/being-bought homes, compared with 55.4% of participants
+classified as Other Hispanic.</p>
+<p>These comparisons suggest that the overall racial/ethnic differences
+are not solely attributable to the distribution across these broad age
+categories. However, they do not account for differences in income,
+education, location, or age within each category. Subgroup sizes ranged
+from 53 to 706 participants, and small differences should be interpreted
+cautiously.</p>
+</div>
+
+
+
+
+</div>
+
+<script>
+
+// add bootstrap table styles to pandoc tables
+function bootstrapStylePandocTables() {
+  $('tr.odd').parent('tbody').parent('table').addClass('table table-condensed');
+}
+$(document).ready(function () {
+  bootstrapStylePandocTables();
+});
+
+
+</script>
+
+<!-- tabsets -->
+
+<script>
+$(document).ready(function () {
+  window.buildTabsets("TOC");
+});
+
+$(document).ready(function () {
+  $('.tabset-dropdown > .nav-tabs > li').click(function () {
+    $(this).parent().toggleClass('nav-tabs-open');
+  });
+});
+</script>
+
+<!-- code folding -->
+
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>
