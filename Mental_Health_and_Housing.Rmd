@@ -42,8 +42,11 @@ nhanes_df_phq9%>%
   geom_violin() +
   theme(legend.position = "none")+
   labs(title = "Depression Score Distribution by Home Tenure")
+
+
 ```
  
+ The distribution of depression scores varies with housing tenure status, with Owned/being bought having a wider base and less height, demonstrating overall lower depression scores in the data. Renting tenure have a slightly wider distribution at higher depression scores. "Other" tenure is the widest at higher depression scores but has a lower overall count in the data (202 compared to 4871 Owned/being bought and 3690 being rented) and may capture a wide variety of housing situations. 
 
 ```{r, echo = FALSE, warning=FALSE, fig.align="center"}
 #Making montly family income factor for plot
@@ -67,7 +70,7 @@ nhanes_df_phq9 %>%
 
 ```
 
-
+The distribution of depression score by category of monthly family income is more varied, however, depression scores appear to be lower at higher monthly family income categories. This pattern is clear in the base of the distributions which widen with higher incomes. Interestingly, $5,400 to $6,249 has the lowest maximum depression scores of any category. 
  
 ```{r, echo = FALSE, warning=FALSE, message = FALSE, fig.align="center"}
 nhanes_df_phq9 %>%
