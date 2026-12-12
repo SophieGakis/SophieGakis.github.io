@@ -4,11 +4,11 @@ navbar:
   title: "Home"
   right:
     - text: "Demographics"
-      href: Page_1.html
+      href: Demographics_and_Housing.html
     - text: "Education, Occupation, and Income"
-      href: Page_2.html
+      href: Education_Occupation_Income_and_Housing.html
     - text: "Mental Health"
-      href: Page_3.html
+      href: Mental_Health_and_Housing.html
     - text: "Report"
       href: Report.html
     - icon: fa-envelope fa-lg
