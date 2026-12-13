@@ -202,7 +202,7 @@ the NHANES survey design and examine these characteristics jointly.
 
 ### Mental Health, Income, and Housing
 
-The relationship between depression, income, and  housing was examined using PHQ9 and housing tenure data available in NHANES. After adjusting for income related covariates and sociodemographic variables, the relationship between higher depression scores and not owning housing remained. While this was an exploratory analysis intended to show potential associations in the data, it is important to note that this relationship could have implications in a challenging housing market in which less individuals are able to buy their homes. By understanding the sociodemographic variables that are associated with home ownership in addition to the potential mental health effects associated with lacking ownership, key disparities and eipdemiological trends are identified. 
+The relationship between depression, income, and  housing was examined using PHQ9 and housing tenure data available in NHANES. After adjusting for income related covariates and sociodemographic variables, the relationship between higher depression scores and not owning housing remained. While this was an exploratory analysis intended to show potential associations in the data, it is important to note that this relationship could have implications in a challenging housing market in which less individuals are able to buy their homes. By understanding the sociodemographic variables that are associated with home ownership in addition to the potential mental health effects associated with lacking ownership, key disparities and epidemiological trends are identified. 
 
 # References 
 
