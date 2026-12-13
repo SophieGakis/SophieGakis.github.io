@@ -172,8 +172,6 @@ Depression scores were modeled with a quassi-poisson glm using housing tenure ca
 
 ## Our findings, expectations, and insights 
 
-What were your findings? Are they what you expect? What insights into the data can you make?
-
 All of our analyses are simply exploratory and unweighted in nature, so they aim to describe only the NHANES participants and not the entire US population. As such, our results are only to be looked at associations, not as causal effects. 
 
 ### Demographics and Housing
@@ -197,8 +195,9 @@ the participant personally owns the home or capture housing
 affordability, security, or quality. Future analyses could incorporate
 the NHANES survey design and examine these characteristics jointly.
 
+### Education, Occupation, Income, and Housing
 
-
+By exploring the relationship between education, occupation, income, and housing, we were able to see that housing status was closely tied to socioeconomic position. Within this, income showed the strongest relationship, as higher income was associated with more ownership, larger homes, and less crowding. Education followed a similar pattern, but our combined analysis suggested much of the gaps in this relationship may reflect income. As expected, those looking for work had low rates of home ownership, though people not working owned more often than those working. This is likely a reflection of the retired community and older adults already owning their homes. Future work here could use survey weights and regression to adjust for income and age instead of conducting purley exploratory analyses on the data as was done here. 
 
 ### Mental Health, Income, and Housing
 

@@ -59,8 +59,11 @@ frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media
 allowfullscreen>
 </iframe>
 
-# References 
+# Github Repository
 
+The full GitHub repository for the project can be found [here](https://github.com/SophieGakis/SophieGakis.github.io).
+
+# References 
 
 Centers for Disease Control and Prevention. (n.d.). Social determinants of health. Retrieved December 10, 2026, from https://www.cdc.gov/socialdeterminants/
 
